@@ -59,7 +59,7 @@ A simple and intuitive prior distribution \(\Pi\) for the parameter vector \(\th
     \Pi(\alpha,\sigma^2) & \propto            & \dfrac{1}{\sigma^2},   &
   \end{array}
 \end{equation}
-where  \(\pi\) is any discrete distribution on \(\N\) (e.g.~uniform on a given finite subset) and \(\eta^2 \in \R^+\) is a hyperparameter of the model that depends strongly on the expected scale of the data. On the one hand, note the use of a joint prior distribution on \(\alpha\) and \(\sigma^2\), which is a widely used noninformative prior known as Jeffrey's prior \citep{jeffreys1946invariant}. One should be wary of the Lindley's paradox when assigning improper priors \citep[see][]{robert2014jeffreys}, but since the two parameters involved are common to all possible values of \(p\), this formulation should not present difficulties. On the other hand, the prior on the coefficients \(\beta_j\) (which are interchangeable when coupled with their respective \(t_j\)) is deliberately kept simple and independent of \(p\), as this will greatly speed up and simplify the posterior computations later on. Nevertheless, the methods presented hereafter could be adapted to more complicated and dependent priors without too much trouble.
+where  \(\pi\) is any discrete distribution on \(\N\) (e.g.~uniform on a given finite subset) and \(\eta^2 \in \R^+\) is a hyperparameter of the model that depends strongly on the expected scale of the data. On the one hand, note the use of a joint prior distribution on \(\alpha\) and \(\sigma^2\), which is a widely used noninformative prior known as Jeffreys' prior \citep{jeffreys1946invariant}. One should be wary of the Lindley's paradox when assigning improper priors \citep[see][]{robert2014jeffreys}, but since the two parameters involved are common to all possible values of \(p\), this formulation should not present difficulties. On the other hand, the prior on the coefficients \(\beta_j\) (which are interchangeable when coupled with their respective \(t_j\)) is deliberately kept simple and independent of \(p\), as this will greatly speed up and simplify the posterior computations later on. Nevertheless, the methods presented hereafter could be adapted to more complicated and dependent priors without too much trouble.
 
 \subsubsection*{Posterior distribution}
 
@@ -306,7 +306,7 @@ It is worth pointing out that a contraction rate relative to \(d_H\) is also a c
   \[
     d_1(f_0, f_\theta)=\int |f_0 - f_\theta|\, d\rho
   \] 
-  and to the mean-variance discrepancy metric 
+  and to the mean-variance discrepancy pseudometric 
   \[
     d_{2,\qq_X}(\theta_0, \theta) = \|[\mu_{\theta_0}]_M - [\mu_\theta]_M\|_{2,\qq_X} + |\sigma_0^2 - \sigma^2|,
   \]
@@ -874,7 +874,7 @@ To prove the theorem concerning the contraction rate, we will use the following 
 \begin{proof}
   Let \(g\) be the density of \(\Pi\) restricted to \(\Theta_0\), and let \(r_0>0\) be a radius such that \(g(\theta)\geq g_0>0\) for all \(\theta\in B(\theta_0, r_0)\). Then, if \(q=2p_0+2\), for every \(0<r\leq r_0\) we have
   \[
-    \Pi(B(\theta_0, r)) =\int_{B(\theta_0, r)} g\, d\mathfrak{m}_q \geq g_0 \mathfrak{m}_q(B(\theta_0, r)) = g_0 c_q r^q,
+    \Pi(B(\theta_0, r)) =\int_{B(\theta_0, r)} g\, d\mathfrak{m}_q \geq g_0 \mathfrak{m}_q(B(\theta_0, r)) \geq g_0 c_q r^q,
   \]
   where \(\mathfrak{m}_q\) is the Lebesgue measure on \(\Theta_0\) and \(c_q>0\) is a constant that depends only on the dimension of \(\Theta_0\).
 \end{proof}
@@ -953,18 +953,21 @@ Following the same reasoning as we did multiple times before, we can see that \(
 Applying Lemma~\ref{lemma:th11-lemma-lebesgue} with \(r=\epsilon_n/\tilde C=Dn^{-\gamma}/\tilde C\) and taking logarithms in~\eqref{eq:th11-bound2}, we have, for large \(n\),
 \begin{align*}
   \log \Pi_{\mathcal F}(B_2(f_0, \epsilon_n)) &\geq \log c + (2p_0+2)\log\left(\frac{Dn^{-\gamma}}{\tilde C}\right) \\
-  &\geq \tilde c -\gamma(2p_0 + 2)\log n\\
-  &\geq -\gamma 4p_0\log n,
+  &= \tilde c -\gamma(2p_0 + 2)\log n,
 \end{align*}
-where \(\tilde c > 0\) is an irrelevant constant in the asymptotic regime. To finish the proof we want to find a constant \(C>0\) such that 
+where \(\tilde c \in \R\) is a constant independent of \(n\). Now, since \(0<\gamma<1/2\), we have
 \[
-  \log \Pi_{\mathcal F}(B_2(f_0, \epsilon_n)) \geq - Cn\epsilon_n^2=-CD^2n^{1-2\gamma}.
+\lim_{n\to\infty} \frac{-\widetilde c + \gamma(2p_0+2)\log n}{D^2n^{1-2\gamma}}=0.
 \]
-But, since \(\log n\) grows much slower than \(n^{1-2\gamma}\), the inequality 
+Hence, for any \(c_3>0\) and sufficiently large \(n\) it holds that
 \[
-  -\gamma 4p_0\log n \geq -CD^2n^{1-2\gamma}
+\widetilde c-\gamma(2p_0+2)\log n \geq -c_3D^2n^{1-2\gamma}=-c_3n\epsilon_n^2.
 \]
-holds for any choice of \(C>0\) and sufficiently large \(n\).
+In particular, this holds for \(c_3=C\), where \(C\) is the constant chosen earlier to satisfy condition (ii) of Theorem~\ref{th:contraction-rate}. Consequently,
+\[
+\Pi_{\mathcal F}(B_2(f_0,\varepsilon_n))\geq \exp\left\{-Cn\varepsilon_n^2\right\},
+\]
+as desired.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{corollary:contraction-rate-schwartz-linear-2}]\label{proof:contraction-rate-schwartz-linear-2}
@@ -986,7 +989,7 @@ In the last step we have used the alternative definition of the Hellinger distan
 \] 
 the basic inequality \((a + b)^2 \leq 2(a^2 + b^2)\), and the fact that both \(f_0\) and \(f_\theta\) integrate to unity over the whole space.
 
-For the mean-variance discrepancy distance, recall the expression for the squared Hellinger distance between two normal densities, which can be formulated in this case as \(d^2_H(f_0, f_\theta)= \int g_{0,\theta}(x)\, d\qq_X(x)\), with
+For the mean-variance discrepancy, recall the expression for the squared Hellinger distance between two normal densities, which can be formulated in this case as \(d^2_H(f_0, f_\theta)= \int g_{0,\theta}(x)\, d\qq_X(x)\), with
 \[
   g_{0,\theta}(x) = 1 - \sqrt{\frac{2\sigma_0\sigma}{\sigma_0^2 + \sigma^2}}\exp\left\{ -\frac{(\mu_0(x) - \mu_{\theta}(x))^2}{4(\sigma_0^2 + \sigma^2)} \right\}.
 \]
