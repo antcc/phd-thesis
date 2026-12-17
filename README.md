@@ -3,7 +3,7 @@
 Author: *Antonio Coín*  
 Supervisors: *J. R. Berrendero, A. Cuevas* (UAM)
 
-The compiled PDF file of the PhD thesis is available [here](https://github.com/antcc/phd-thesis/releases/download/pdf/thesis.pdf).
+The compiled PDF file of the PhD thesis is available [here](https://github.com/antcc/phd-thesis/releases/download/pdf1/thesis.pdf).
 
 ## Abstract
 
