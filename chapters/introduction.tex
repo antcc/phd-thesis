@@ -130,33 +130,33 @@ The following result gives consistency in the sense of Schwartz, by means of a s
   Suppose that for every \(\epsilon > 0\) there exist measurable sets \(\mathcal F_n \subseteq \mathcal F\) and a constant \(C>0\) such that, for sufficiently large \(n\): 
   \begin{enumerate}[label=(\roman*)]
     \item \(\log N(\epsilon, \mathcal F_n, d_H) \leq n\epsilon^2\).
-    \item \(\Pi_{\mathcal F}(\mathcal F \setminus \mathcal F_n) \leq \exp\{-Cn\}\).
+    \item \(\Pi_{\mathcal F}(\mathcal F \setminus \mathcal F_n) \leq e^{-Cn}\).
   \end{enumerate}
   Then the posterior distribution is consistent relative to \(d_H\) at every density \(f_0\in \kl(\Pi_{\mathcal F})\).
 \end{theorem}
 
-To obtain posterior contraction rates, there is an extension of Theorem~\ref{th:consistency-hellinger} that employs the so-called \textit{second Kullback--Leibler variation}, defined as 
+To obtain posterior contraction rates, we can use a refinement of Theorem~\ref{th:consistency-hellinger} that quantifies the Kullback--Leibler property of \(f_0\) in terms of convergence speed. In particular, for \(\epsilon>0\) consider the neighborhood
 \[
-  V_2(f_0, f_\theta)=\E_{f_0}\left[\left(\log(f_0/f_\theta) - \dkl(f_0 \,\|\, f_\theta)\right)^2\right],
-\]
-to quantify the Kullback--Leibler property of \(f_0\) in terms of convergence speed. In particular, for \(\epsilon>0\) consider the neighborhood
-\[
-B_2(f_0, \epsilon) = \left\{f_\theta\in \mathcal F: \dkl(f_0 \,\|\, f_\theta) < \epsilon^2,\  V_2(f_0, f_\theta) < \epsilon^2\right\}.
+B_0(f_0, \epsilon) = \left\{f_\theta\in \mathcal F: \dkl(f_0 \,\|\, f_\theta) < \epsilon^2\right\}.
 \]
 
-\begin{theorem}[Theorem~8.9 in \citealp{ghosal2017fundamentals}]\label{th:contraction-rate}
+\begin{theorem}\label{th:contraction-rate}
   Suppose that there exist measurable sets \(\mathcal{F}_n \subseteq \mathcal F\) and a constant \(C>0\) such that, for a sequence \(\epsilon_n \to 0\) with \(n\epsilon_n^2 \to \infty\), the following hold for sufficiently large \(n\):
   \begin{enumerate}[label=(\roman*)]
     \item \( \log N(\epsilon_n/2, \mathcal{F}_n, d_H) \leq n \epsilon_n^2\).
-    \item \( \Pi_{\mathcal F}(\mathcal{F} \setminus \mathcal{F}_n) \leq \exp\{-(C+4)n \epsilon_n^2\}\).
-    \item \( \Pi_{\mathcal F}(B_2(f_0, \epsilon_n)) \geq \exp\{-C n\epsilon_n^2\}\).
+    \item \( \Pi_{\mathcal F}(\mathcal{F} \setminus \mathcal{F}_n) \leq e^{-(C+4)n \epsilon_n^2}\).
+    \item \( \Pi_{\mathcal F}(B_0(f_0, n^{-1/2})) \geq e^{-C n\epsilon_n^2}\).
   \end{enumerate}
   Then the posterior rate of contraction at \(f_0 \) with respect to \(d_H\) is \(\epsilon_n \).
 \end{theorem}
 
-Note that the condition \(n\epsilon_n^2\to\infty\) excludes the parametric rate \(n^{-1/2}\), since in nonparametric situations the rates are usually slower. Condition (i) bounds the complexity of the model, condition (ii) merely expresses that subsets of negligible prior mass do not play a role in the rate of contraction, and condition (iii) ensures that sufficient prior mass is put ``near'' the true density \(f_0\) at an appropriate rate.
+This formulation follows from Theorem~8.11 in \citet{ghosal2017fundamentals}, by taking \(\bar{\epsilon}_n=n^{-1/2}\) and \(D_n=n\epsilon_n^2\) in their notation. Indeed, as observed by the authors on p.~202, the global entropy bound in condition (i) implies their local entropy condition (8.10). Moreover, condition (iii) implies their prior concentration condition (8.9), since the numerator in that condition is trivially bounded above by one and \(n^{-1/2} \leq \epsilon_n\) eventually. Lastly, by conditions (ii) and (iii), we have
+\[
+\frac{\Pi_{\mathcal F}(\mathcal F \setminus \mathcal F_n)}{\Pi_{\mathcal F}(B_0(f_0, n^{-1/2}))} \leq e^{-4n\epsilon_n^2} = o(e^{-D_n}),
+\]
+as required by their condition (8.11).
 
-Lastly, we are also interested in evaluating posterior consistency in a testing situation, where consistency means that, as the sample size grows, the posterior probability assigned to the true hypothesis converges in probability to one (under the true data generating distribution). To obtain contraction rates we can also use the standard concept of \textit{stochastic boundedness} \citep[e.g.][Chapter 2]{vaart1998asymptotic}.
+Finally, we are also interested in evaluating posterior consistency in a testing situation, where consistency means that, as the sample size grows, the posterior probability assigned to the true hypothesis converges in probability to one (under the true data generating distribution). To obtain contraction rates we can also use the standard concept of \textit{stochastic boundedness} \citep[e.g.][Chapter 2]{vaart1998asymptotic}.
 
 \begin{definition}\label{def:stochastic-boundedness}
   Given a sequence of nonnegative random variables \(Y_n\), whose distribution is determined by \(\pp\), and a sequence of positive numbers \(a_n\), we write \(Y_n=O_{\pp}(a_n)\) if for any \(\epsilon>0\) there exist \(N,M>0\) such that \(\pp(Y_n/a_n > M) < \epsilon\) for all \(n> N\). In this case, if \(a_n\to 0\) we say that \(a_n\) is a contraction rate for \(Y_n\), or equivalently, that \(Y_n\) decays at rate \(a_n\) (in probability).

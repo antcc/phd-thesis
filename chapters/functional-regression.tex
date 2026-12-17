@@ -296,7 +296,7 @@ Assume~\ref{cond:condition-schwartz-X} holds. Let \(0<\gamma<1/2\) and suppose t
     \]
 \end{theorem}
 
-The requirements of this result are akin to those of Theorem~\ref{th:consistency-schwartz-linear}, but the conclusion is considerably stronger. To verify the condition on the density of \(\Pi\), provided that it exists, it suffices to show that it is continuous and positive at the continuous components of \(\theta_0\) (which our proposed prior distributions satisfy). The contraction rate \(\epsilon_n=n^{-\gamma}\) with \(0<\gamma<1/2\) is optimal in the sense that it is as close as desired to the parametric rate of \(n^{-1/2}\), and it is \textit{minimax optimal} for estimators of \(f_\theta\) given the class \(\mathcal F_n\) \citep[see][p.~198 and references therein]{ghosal2017fundamentals}.
+The requirements of this result are akin to those of Theorem~\ref{th:consistency-schwartz-linear}, but the conclusion is considerably stronger. To verify the condition on the density of \(\Pi\), if it exists, it suffices to show that it is continuous and positive at the continuous components of \(\theta_0\) (which our proposed prior distributions satisfy). The contraction rate \(\epsilon_n=n^{-\gamma}\) with \(0<\gamma<1/2\) is optimal in the sense that it can be taken as close desired to the parametric rate of \(n^{-1/2}\), provided that the prior distribution of \(p\) satisfies the tail condition for arbitrarily large values of \(\delta\) (as is the case for priors with finite support).
 
 It is worth pointing out that a contraction rate relative to \(d_H\) is also a contraction rate relative to any distance bounded above by a multiple of the Hellinger distance, so we immediately have consistency and a contraction rate in more descriptive distances. Let \([h]_M\) represent the real-valued function \(h\) truncated to the interval \([-M, M]\), and denote the \(L^2(\qq_X)\)-norm by \(\|\cdot\|_{2,\qq_X}\).
 
@@ -595,7 +595,7 @@ The execution time of the reference methods includes the duration of the cross-v
 
 We have introduced a natural and computationally feasible way of integrating Bayesian inference into functional regression models, by means of a \acs{RKHS} approach that simplifies the inherently hard task of setting a prior distribution on an infinite-dimensional space. The proposed \acs{RKHS} formulation gives a common framework to all finite-dimensional models based on linear combinations of the marginals of the underlying process, establishing a solid theoretical foundation for these popular points-of-impact models while retaining a functional viewpoint. Our approximation relies on simpler functional parameters, thus enhancing interpretability and ease of implementation. Moreover, it enables meaningful model comparisons across different dimensions, while also facilitating the analysis of the effects of local characteristics of the process.
 
-We have also proved posterior consistency results that ensure the coherence and correctness of the Bayesian methods we developed. Similar conclusions in other settings often depend on substantially more restrictive conditions; here, introducing \acs{RKHSs} is key to significantly simplifying them. On the one hand, we have successfully adapted the methodology recently introduced in \citet{miller2023consistency}---originally intended for mixture models---to the fundamentally different scenario of functional regression, obtaining ``Lebesgue''-almost sure consistency for both the model parameters and the unknown number of components. On the other hand, we have derived alternative consistency results and optimal contraction rates through a more sophisticated approach based on Schwartz's theorem, which is the standard tool in nonparametric consistency problems. In addition, it is worth mentioning that the results we obtained are applicable to a wide range of prior distributions, including many that are rather simple and hence easier to work with.
+We have also proved posterior consistency results that ensure the coherence and correctness of the Bayesian methods we developed. Similar conclusions in other settings often depend on substantially more restrictive conditions; here, introducing \acs{RKHSs} is key to significantly simplifying them. On the one hand, we have successfully adapted the methodology recently introduced in \citet{miller2023consistency}---originally intended for mixture models---to the fundamentally different scenario of functional regression, obtaining ``Lebesgue''-almost sure consistency for both the model parameters and the unknown number of components. On the other hand, we have derived alternative consistency results and near-optimal contraction rates through a more sophisticated approach based on Schwartz's theorem, which is the standard tool in nonparametric consistency problems. In addition, it is worth mentioning that the results we obtained are applicable to a wide range of prior distributions, including many that are rather simple and hence easier to work with.
 
 Lastly, we have presented numerical evidence that supports the proposed Bayesian methodology and its predictive performance with simulated and real data sets. Thanks to our \acs{RKHS} formulation, we can effectively leverage the capabilities of \acs{RJMCMC} samplers and integrate the unknown number of components into the Bayesian procedure, which to our knowledge is a novel application in \acs{FDA}. Moreover, a key finding in our empirical studies is that a relatively low number of components is sufficient to obtain good results. This practical side of our work showcases that the Bayesian prediction methods we constructed are competitive against several (non-cherry-picked) frequentist techniques, especially those based on the usual \(L^2\)-models, while still remaining viable implementation-wise. Of course, our proposed model is not without limitations, and we are not suggesting that the \(L^2\) perspective should be abandoned, but merely offering a simple, theoretically-backed alternative that can perform better in many situations.
 
@@ -747,7 +747,7 @@ which allows us to express the density of \(Y|X=x, \theta\) in our linear model 
 
 We need to verify the conditions of Theorem~\ref{th:consistency-hellinger}. As was previously announced, we will be using the sieve of parameters \(\Theta_{(n)} = \bigcup_{p=1}^{p_n} \Theta_p\), and the corresponding sieve of densities given by \(\mathcal F_n=\{f_\theta\in \mathcal F: \theta \in \Theta_{(n)}\}\). The idea is to select a suitable growth order for the upper limit \(p_n\) in the sieve so that all conditions hold.
 
-\paragraph{Bounding the metric entropy} First, we claim that there exists \(C^{(p)}>0\) so that \(d_H(f_\theta, f_{\tilde\theta})\leq C^{(p)}\|\theta - \tilde\theta\|\) for all \(\theta, \tilde\theta\) in a fixed (finite-dimensional) \(\Theta_p\). Starting with the function \(\mu_\theta\) and a given trajectory \(x\) of \(X\), rewrite the absolute difference in means as
+\paragraph{Bounding the metric entropy} First, we claim that there exists \(C^{(p)}>0\) so that \(d^2_H(f_\theta, f_{\tilde\theta})\leq C^{(p)}\|\theta - \tilde\theta\|^2\) for all \(\theta, \tilde\theta\) in a fixed (finite-dimensional) \(\Theta_p\). Starting with the function \(\mu_\theta\) and a given trajectory \(x\) of \(X\), rewrite the absolute difference in means as
 \[
   |\mu_\theta(x) - \mu_{\tilde\theta}(x)| = \left| (\alpha - \tilde\alpha) + \sum_{j=1}^p \left(\beta_j (x(t_j) - x(\tilde t_{j}))+ (\beta_j - \tilde\beta_{j})x(\tilde t_{j})\right) \right|.
 \]
@@ -813,7 +813,7 @@ Since \(C(n)=O(\sqrt{p_n})\), it suffices to choose \(p_n\) so that \(p_n\log p_
   &= \sum_{p=p_n+1}^\infty \Pi(\theta \in \Theta_p)\\
   &\leq \sum_{p=p_n+1}^{\infty} \Pi(p).
 \end{align*}
-Since \(\Pi(p)\lesssim \exp\{-\delta p(\log p)^k\}\) for sufficiently large \(p\) and multiplicative constants do not affect the bound, we can work without loss of generality with \(\Pi(p)=\exp\{-\delta p(\log p)^k\}\). Then, we have
+Since \(\Pi(p)\lesssim \exp\{-\delta p(\log p)^k\}\) for sufficiently large \(p\) and multiplicative constants will not affect the bound, we can work without loss of generality with \(\Pi(p)=\exp\{-\delta p(\log p)^k\}\). Then, we have
 \begin{align*}
   \Pi(\Theta \setminus \Theta_{(n)}) & \leq \sum_{p=p_n+1}^\infty \exp\left\{-\delta p(\log p)^k\right\}                                \\
   & = \sum_{m=1}^\infty \exp\left\{-\delta (p_n+m)(\log (p_n+m))^k\right\}                           \\
@@ -828,17 +828,17 @@ Now choose \(p_n \geq \frac{c_1n}{(\log n)^k}\) with \(c_1>0\), and observe that
 \[
   \log p_n \geq \log(c_1) + \log n - k\log \log n \geq \frac{1}{2}\log n.
 \]
-Since \(p_n\to\infty\), the fraction in~\eqref{eq:proof-infinite-prior-tail-bound} goes to zero as \(n\) grows, and there exists a constant \(c_2>0\) such that, for large \(n\),
+Since \(p_n\to\infty\), the fraction in~\eqref{eq:proof-infinite-prior-tail-bound} goes to zero as \(n\) grows, so for large \(n\),
 \[
-  \frac{\exp\left\{-\delta (\log p_n)^k\right\}}{1-\exp\left\{-\delta (\log p_n)^k\right\}}\leq c_2.
+  \frac{\exp\left\{-\delta (\log p_n)^k\right\}}{1-\exp\left\{-\delta (\log p_n)^k\right\}}\leq 1.
 \]
 Then, using the lower bounds on \(p_n\) and \(\log p_n\) it follows that eventually
 \begin{align*}
-  \Pi(\Theta \setminus \Theta_{(n)}) & \leq c_2 \exp\left\{-\delta p_n (\log p_n)^k\right\}                                                    \\
-                                 & \leq c_2 \exp\left\{-\delta \frac{c_1 n}{(\log n)^k}\left(\frac{1}{2}\log n\right)^k\right\} \\
-                                 & = c_2 \exp\left\{-\tilde{C}n\right\}.
+  \Pi(\Theta \setminus \Theta_{(n)}) & \leq \exp\left\{-\delta p_n (\log p_n)^k\right\}                                                    \\
+                                 & \leq \exp\left\{-\delta \frac{c_1 n}{(\log n)^k}\left(\frac{1}{2}\log n\right)^k\right\} \\
+                                 & = \exp\left\{-Cn\right\},
 \end{align*}
-As we said before, multiplicative constants do not significantly affect the bound, so we can absorb \(c_2\) into the exponential. Indeed, observe that \(c_2\leq e^{\xi n}\) for any \(\xi>0\) and \(n\) sufficiently large. Then, we have \(c_2e^{-\tilde{C}n} \leq e^{-(\tilde{C}-\xi)n}\), so it suffices to choose \(C=\tilde{C}-\xi\) with \(\xi\) small enough so that \(C>0\). We still need to translate the bound to the prior on \(\mathcal F \setminus \mathcal F_n\), but this is immediate, since
+with \(C>0\). We still need to translate the bound to the prior on \(\mathcal F \setminus \mathcal F_n\), but this is immediate, since
 \[
   \Pi_{\mathcal F}(\mathcal F \setminus \mathcal F_n) = \Pi(\theta\in\Theta: f_\theta \in \mathcal F \setminus \mathcal F_n) \leq \Pi(\Theta \setminus \Theta_{(n)}).
 \]
@@ -887,7 +887,7 @@ This time we will consider the same type of sieve as before, namely \(\Theta_{(n
 \[
   p_n=\left\lfloor\frac{n^{1-2\gamma}}{\log n}\right\rfloor,
 \]
-where \(\lfloor \cdot \rfloor\) is the floor function. As we will see, the conditions imposed in the statement of Theorem~\ref{th:contraction-rate-schwartz-linear} are precisely the ones needed to ensure that the corresponding sieve of densities \(\mathcal F_n=\{f_\theta\in\mathcal F: \theta \in \Theta_{(n)}\}\) satisfies the requirements of Theorem~\ref{th:contraction-rate}.
+where \(\lfloor \cdot \rfloor\) is the floor function. As we will see, the conditions imposed in the statement of Theorem~\ref{th:contraction-rate-schwartz-linear} are sufficient to ensure that the corresponding sieve of densities \(\mathcal F_n=\{f_\theta\in\mathcal F: \theta \in \Theta_{(n)}\}\) satisfies the requirements of Theorem~\ref{th:contraction-rate}.
 
 \paragraph{Bounding the metric entropy} From the reasoning in~\eqref{eq:th9-bound-covering} in the proof of Theorem~\ref{th:consistency-schwartz-linear}, we have the bound
 \[
@@ -908,64 +908,55 @@ Simplifying the expression in the right-hand side, the dominant term for large \
 \]
 Since \(n\epsilon_n^2 =D^2n^{1-2\gamma}\), the conclusion follows for \(D^2>2-2\gamma\).
 
-\paragraph{Bounding the prior tail mass} Consider without loss of generality that \(\Pi(p)=c_1\exp\{-\delta p \log p\}\), with \(c_1>0\). Then, we have
+\paragraph{Bounding the prior tail mass} By assumption, there exists \(c_3>0\) such that \(\Pi(p)\leq c_3\exp\{-\delta p \log p\}\) for sufficiently large \(p\). Then, we have
 \begin{align*}
-  \Pi(\Theta \setminus \Theta_{(n)}) & \leq \sum_{p>p_n} c_1\exp\left\{-\delta p \log p\right\}                                                        \\
-  & = c_1\sum_{m=1}^\infty \exp\left\{-\delta (p_n+m) \log(p_n+m)\right\}                                           \\
-  & \leq c_1\sum_{m=1}^\infty  \exp\left\{-\delta(p_n+m)\log p_n\right\}                                            \\
-  & \leq c_1\exp\left\{-\delta p_n \log p_n\right\} \sum_{m=1}^\infty \left(\exp\left\{-\delta \log p_n\right\}\right)^m       \\
-  & = c_1\exp\left\{-\delta p_n \log p_n\right\} \frac{\exp\left\{-\delta \log p_n\right\}}{1-\exp\left\{-\delta \log p_n\right\}}.
+  \Pi(\Theta \setminus \Theta_{(n)}) & \leq \sum_{p>p_n} c_3\exp\left\{-\delta p \log p\right\}                                                        \\
+  & = c_3\sum_{m=1}^\infty \exp\left\{-\delta (p_n+m) \log(p_n+m)\right\}                                           \\
+  & \leq c_3\sum_{m=1}^\infty  \exp\left\{-\delta(p_n+m)\log p_n\right\}                                            \\
+  & \leq c_3\exp\left\{-\delta p_n \log p_n\right\} \sum_{m=1}^\infty \left(\exp\left\{-\delta \log p_n\right\}\right)^m       \\
+  & = c_3\exp\left\{-\delta p_n \log p_n\right\} \frac{\exp\left\{-\delta \log p_n\right\}}{1-\exp\left\{-\delta \log p_n\right\}}.
 \end{align*}
-Now, since \(p_n\geq \frac{n^{1-2\gamma}}{2\log n}\), for large \(n\) we have
+Since \(p_n\to\infty\), for sufficiently large \(n\) we have
+\[
+  c_3\frac{\exp\left\{-\delta \log p_n\right\}}{1-\exp\left\{-\delta \log p_n\right\}}\leq 1.
+\]
+Moreover, because \(p_n\geq \frac{n^{1-2\gamma}}{2\log n}\), for large \(n\) we also have
 \begin{align*}
   \log p_n & \geq (1-2\gamma)\log n - \log (2\log n) \geq \frac{1-2\gamma}{2}\log n.
 \end{align*}
-Since \(p_n\to\infty\), there exists a constant \(c_2>0\) such that
+Therefore, using the lower bounds on \(p_n\) and \(\log p_n\) it follows that
 \[
-  \frac{\exp\left\{-\delta \log p_n\right\}}{1-\exp\left\{-\delta \log p_n\right\}}\leq c_2\quad \text{for large } n.
+  \Pi(\Theta \setminus \Theta_{(n)}) \leq \exp\left\{-\delta p_n \log p_n\right\} \leq \exp\left\{-\frac{\delta (1-2\gamma)}{4}n^{1-2\gamma}\right\}.
 \]
-Then, using the lower bounds on \(p_n\) and \(\log p_n\) it follows that
+Now, by our assumption on \(\delta\), we have
 \[
-  \Pi(\Theta \setminus \Theta_{(n)}) \leq c_1c_2 \exp\left\{\frac{-\delta (1-2\gamma)}{4}n^{1-2\gamma}\right\}.
+\frac{\delta(1-2\gamma)}{16} > 2 - 2\gamma,
 \]
-At this point we integrate \(c_1c_2\) into the exponential, similar to what we did before. Let \(c_3=\delta(1-2\gamma)/4>0\) and choose \(0<\xi<c_3\) such that \(c_1c_2\leq \exp\{\xi n^{1-2\gamma}\}\) for sufficiently large \(n\). Then, if \(c_4=c_3-\xi\), we have \(\Pi(\Theta \setminus \Theta_{(n)}) \leq \exp\{-c_4n^{1-2\gamma}\}\). Now, observe that 
+so we can choose \(D>0\) such that
 \[
-  (C+4)n\epsilon_n^2=(C+4)D^2n^{1-2\gamma},
+2 - 2\gamma < D^2 < \frac{\delta(1-2\gamma)}{16}.
 \]
-where \(C\) is the constant appearing in condition (ii) of Theorem~\ref{th:contraction-rate}, so it suffices to choose \(C\leq c_4/D^2 -4\) and we are done. It can be easily verified that this upper bound on \(C\) is positive as long as \(\xi\) is chosen small enough:
+The first inequality ensures that the entropy condition established above is satisfied, while the second guarantees that
 \[
-\frac{c_4}{D^2} - 4 > 0 \iff 4D^2 < \frac{\delta(1-2\gamma)}{4} - \xi.
+C := \frac{\delta(1-2\gamma)}{4D^2} - 4 > 0.
 \]
-On the other hand, the lower bound \(D^2>2-2\gamma\) imposed earlier gives
+Consequently, recalling that \(n\epsilon_n^2=D^2 n^{1-2\gamma}\), we have shown that
 \[
-\frac{\delta(1-2\gamma)}{16} > 2-2\gamma \iff \delta > \frac{32(1-\gamma)}{1-2\gamma},
+\Pi_{\mathcal F}(\mathcal F \setminus \mathcal F_n) \leq \Pi(\Theta \setminus \Theta_{(n)}) \leq e^{-(C+4)n\epsilon_n^2},
 \]
-which is precisely our assumption on \(\delta\).
+which verifies condition (ii) of Theorem~\ref{th:contraction-rate}.
 
-\paragraph{Sufficient prior mass around the true density} Let \(\theta\in\Theta_0\). We know from~\eqref{eq:th9-bound4} in the proof of Theorem~\ref{th:consistency-schwartz-linear} that there exists a constant \(C_1>0\) such that \(\dkl(f_0 \,\|\, f_\theta)\leq C_1^2 \|\theta_0 - \theta\|^2\). On the other hand, direct calculation \citep[see e.g.][]{choi2007posterior} shows that, under Gaussianity,
-\[
-  V_2(f_0, f_\theta) = \frac{(\sigma_0^2 - \sigma^2)^2}{2\sigma^4} + \frac{\sigma_0^2}{\sigma^4}\bigintsss_{\mathcal X} (\mu_0(x) - \mu_\theta(x))^2\, d\qq_X(x).
-\]
-Following the same reasoning as we did multiple times before, we can see that \(V_2(f_0, f_\theta)\) is bounded above by \(C_2^2\|\theta_0 - \theta\|^2\) with \(C_2>0\). Therefore, if \(\|\theta_0 - \theta\| < \epsilon_n/\tilde C\) where \(\tilde C = \max\{C_1, C_2\}\), it follows that \(\dkl(f_0 \,\|\, f_\theta)< \epsilon_n^2\) and \(V_2(f_0, f_\theta) < \epsilon_n^2\). Thus, if we denote by \(B(\theta_0, \epsilon)\) the open ball of radius \(\epsilon\) centered at \(\theta_0\) in \(\Theta_0\), we have just shown that \(\theta \in B(\theta_0,\epsilon_n/\tilde{C})\) implies \(f_\theta \in B_2(f_0, \epsilon_n)\), and hence
-\begin{equation}\label{eq:th11-bound2}
-  \Pi_{\mathcal F}(B_2(f_0, \epsilon_n)) \geq \Pi(B(\theta_0,\epsilon_n/\tilde{C})).
+\paragraph{Sufficient prior mass around the true density} Let \(\theta\in\Theta_0\). We know from~\eqref{eq:th9-bound4} in the proof of Theorem~\ref{th:consistency-schwartz-linear} that there exists a constant \(C_1>0\) such that \(\dkl(f_0 \,\|\, f_\theta)\leq C_1^2 \|\theta_0 - \theta\|^2\). Consequently, if \(\|\theta_0 - \theta\| < 1/(C_1\sqrt{n})\), it follows that \(\dkl(f_0 \,\|\, f_\theta)< 1/n\). Thus, applying Lemma~\ref{lemma:th11-lemma-lebesgue} with \(r = 1/(C_1\sqrt{n})\), for sufficiently large \(n\) we obtain
+\begin{equation}\label{eq:bound-B0}
+  \Pi_{\mathcal F}(B_0(f_0, n^{-1/2})) \geq \Pi\left(B\left(\theta_0, \frac{1}{C_1\sqrt{n}}\right)\right) \geq \tilde c n^{-(p_0+1)},
 \end{equation}
-Applying Lemma~\ref{lemma:th11-lemma-lebesgue} with \(r=\epsilon_n/\tilde C=Dn^{-\gamma}/\tilde C\) and taking logarithms in~\eqref{eq:th11-bound2}, we have, for large \(n\),
-\begin{align*}
-  \log \Pi_{\mathcal F}(B_2(f_0, \epsilon_n)) &\geq \log c + (2p_0+2)\log\left(\frac{Dn^{-\gamma}}{\tilde C}\right) \\
-  &= \tilde c -\gamma(2p_0 + 2)\log n,
-\end{align*}
-where \(\tilde c \in \R\) is a constant independent of \(n\). Now, since \(0<\gamma<1/2\), we have
+where \(\tilde c > 0\) is a positive constant independent of \(n\). Now, recall that \(n\epsilon_n^2=D^2 n^{1-2\gamma}\), and observe that \(\log n=o(n^{1-2\gamma})\) for \(0<\gamma<1/2\). Hence, taking logarithms in the right-hand side of~\eqref{eq:bound-B0}, it holds eventually that
 \[
-\lim_{n\to\infty} \frac{-\widetilde c + \gamma(2p_0+2)\log n}{D^2n^{1-2\gamma}}=0.
+\log \tilde{c} - (p_0+1)\log n \geq -Cn\epsilon_n^2,
 \]
-Hence, for any \(c_3>0\) and sufficiently large \(n\) it holds that
+where \(C\) is the constant chosen earlier to satisfy condition (ii) of Theorem~\ref{th:contraction-rate}. Putting it all together, we have
 \[
-\widetilde c-\gamma(2p_0+2)\log n \geq -c_3D^2n^{1-2\gamma}=-c_3n\epsilon_n^2.
-\]
-In particular, this holds for \(c_3=C\), where \(C\) is the constant chosen earlier to satisfy condition (ii) of Theorem~\ref{th:contraction-rate}. Consequently,
-\[
-\Pi_{\mathcal F}(B_2(f_0,\varepsilon_n))\geq \exp\left\{-Cn\varepsilon_n^2\right\},
+\Pi_{\mathcal F}(B_0(f_0, n^{-1/2}))\geq e^{-Cn\epsilon_n^2},
 \]
 as desired.
 \end{proof}
