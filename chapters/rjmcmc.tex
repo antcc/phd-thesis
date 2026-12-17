@@ -18,16 +18,16 @@ An interesting and often desirable property of regular \acs{MCMC} sampling algor
 \[
   M(A\lambda+b, \xi(t), \pi_{A,b}) = AM(\lambda, \xi(t), \pi) + b,
 \]
-for all \(A,b\) and \(\lambda\), and almost all \(\xi(t)\). This means that if we fix a random generator and run the algorithm twice, one time using \(\pi\) and starting in \(\Lambda(0)\) and a second time using \(\pi_{A,b}\) with initial point \(\Gamma(0)=A\Lambda(0)+b\), then \(\Gamma(t)=A\Lambda(t)+b\) for all \(t\). In \citet{goodman2010ensemble} the authors consider an ensemble of samplers with the affine invariance property. Specifically, they work with a set \(\Lambda=(\Lambda_1, \dots, \Lambda_L)\) of walkers, where \(\Lambda_l(t)\) represents an individual chain at time \(t\). At each iteration, an affine-invariant transformation is used to find the next point, which is constructed using the current values of the rest of the walkers (similar to Gibb's algorithm), namely the complementary ensemble
+for all \(A,b\) and \(\lambda\), and almost all \(\xi(t)\). This means that if we fix a random generator and run the algorithm twice, one time using \(\pi\) and starting in \(\Lambda(0)\) and a second time using \(\pi_{A,b}\) with initial point \(\Gamma(0)=A\Lambda(0)+b\), then \(\Gamma(t)=A\Lambda(t)+b\) for all \(t\). In \citet{goodman2010ensemble} the authors consider an ensemble of samplers with the affine invariance property. Specifically, they work with a set \(\Lambda=(\Lambda_1, \dots, \Lambda_W)\) of walkers, where \(\Lambda_w(t)\) represents an individual chain at time \(t\). At each iteration, an affine-invariant transformation is used to find the next point, which is constructed using the current values of the rest of the walkers (similar to Gibbs' algorithm), namely the complementary ensemble
 \[
-  \Lambda_{-l}(t) = \left\{\Lambda_1(t+1), \dots, \Lambda_{l-1}(t+1), \Lambda_{l+1}(t), \dots, \Lambda_L(t)\right\}, \quad l=1,\dots, L.
+  \Lambda_{-w}(t) = \left\{\Lambda_1(t+1), \dots, \Lambda_{w-1}(t+1), \Lambda_{w+1}(t), \dots, \Lambda_W(t)\right\}.
 \]
 
 To maintain the affine invariance and the joint distribution of the ensemble, the walkers are advanced one by one following a Metropolis--Hastings acceptance scheme. The authors consider mainly two types of moves.
 
-\paragraph{Stretch move} For each walker \(1\leq l \leq L\) another walker \(\Lambda_j \in \Lambda_{-l}(t)\) is chosen at random, and the proposal is independently constructed as
+\paragraph{Stretch move} For each \(1\leq w \leq W\) another walker \(\Lambda_j \in \Lambda_{-w}(t)\) is chosen at random, and the proposal is independently constructed as
 \[
-  \Lambda_l(t) \to \Gamma_s = \Lambda_j + Z_s(\Lambda_l(t) - \Lambda_j),
+  \Lambda_w(t) \to \Gamma_s = \Lambda_j + Z_s(\Lambda_w(t) - \Lambda_j),
 \]
 where \(Z_s\) is a random variable with density \(g(z)\) satisfying the symmetry condition \(g(z^{-1})=zg(z)\). In particular, the suggested density is
 \begin{equation}\label{eq:stretch-move-density}
@@ -38,16 +38,16 @@ where \(Z_s\) is a random variable with density \(g(z)\) satisfying the symmetry
 \end{equation}
 Supposing \(\R^D\) is the state space, the corresponding acceptance probability (chosen so that the detailed balance equations are satisfied) is
 \[
-  \alpha_{\text{stretch}} = \min\left\{1, \, Z_s^{D-1}\frac{\pi(\Gamma_s)}{\pi(\Lambda_l(t))}\right\}.
+  \alpha_{\text{stretch}} = \min\left\{1, \, Z_s^{D-1}\frac{\pi(\Gamma_s)}{\pi(\Lambda_w(t))}\right\}.
 \]
 
-\paragraph{Walk move} For each walker \(1\leq l \leq L\) a random subset \(S_l \subseteq \Lambda_{-l}(t)\) with \(|S_l| \geq 2\) is selected, and the proposed move is
+\paragraph{Walk move} For each \(1\leq w \leq W\) a random subset \(S_w \subseteq \Lambda_{-w}(t)\) with \(|S_w| \geq 2\) is selected, and the proposed move is
 \[
-  \Lambda_l(t) \to \Gamma_w = \Lambda_l(t) + Z_w,
+  \Lambda_w(t) \to \Gamma_w = \Lambda_w(t) + Z_w,
 \]
-where \(Z_w\) is a normal variable with mean zero and the same covariance as the empirical covariance of all walkers in \(S_l\). The acceptance probability in this case is just the Metropolis ratio, i.e., 
+where \(Z_w\) is a normal variable with mean zero and the same covariance as the empirical covariance of all walkers in \(S_w\). The acceptance probability in this case is just the Metropolis ratio, i.e., 
 \[
-  \alpha_{\text{walk}} = \min\left\{1,\, \frac{\pi(\Gamma_w)}{\pi(\Lambda_l(t))}\right\}.
+  \alpha_{\text{walk}} = \min\left\{1,\, \frac{\pi(\Gamma_w)}{\pi(\Lambda_w(t))}\right\}.
 \]
 
 From a computational perspective, the Python library \slsc{emcee}  provides a parallel implementation of this algorithm \citep{foreman2013emcee}. The idea is to divide the ensemble \(\Lambda\) into two equally-sized subsets \(\Lambda^{(0)}\) and \(\Lambda^{(1)}\), and then proceed on each iteration in the following alternate fashion:
@@ -55,7 +55,7 @@ From a computational perspective, the Python library \slsc{emcee}  provides a pa
   \item Update all walkers in \(\Lambda^{(0)}\) through one of the available moves explained above, using \(\Lambda^{(1)}\) as the complementary ensemble.
   \item Use the new values in \(\Lambda^{(0)}\) to update \(\Lambda^{(1)}\).
 \end{enumerate}
-In this way the detailed balance equations are still satisfied, and each of the steps can benefit from the computing power of an arbitrary number of processors (up to \(L/2\)).  
+In this way the detailed balance equations are still satisfied, and each of the steps can benefit from the computing power of an arbitrary number of processors (up to \(W/2\)).  
 
 \section{Reversible jump implementation}
 
@@ -63,9 +63,9 @@ For the computational implementation of our Bayesian methods we chose the Python
 
 Moreover, this library implements \textit{parallel tempering}, which is a mechanism to increase the efficiency with which the sampler explores the parameter space \citep{hukushima1996exchange}. The basic idea is to consider a set of Markov chains in parallel, each one sampling from a transformed posterior distribution with temperature \(T\geq 1\) given by 
 \[
-  \Pi_n^{(T)}(\theta_p\mid \text{data}) = \Pi(\theta_p)L(\text{data}\mid \theta_p)^{1/T}.
+  \Pi_n^{(T)}(\theta_p\mid \text{data}) \propto \Pi(\theta_p)L(\text{data}\mid \theta_p)^{1/T}.
 \] 
-In this way, the posterior is smoothed out by reducing the contrast between areas of high and low likelihood. In practice, these chains periodically exchange information, with the swaps controlled by an acceptance probability that maintains detailed balance, and ultimately we are only interested on the cold chain (\(T=1\)). Figure~\ref{fig:tempered-posterior-p} shows the posterior distribution of the number of components \(p\) for each temperature in an example case.
+In this way, the posterior is smoothed out by reducing the contrast between areas of high and low likelihood. In practice, these chains periodically exchange information, with the swaps controlled by an acceptance probability that maintains detailed balance, and ultimately we are only interested in the cold chain (\(T=1\)). Figure~\ref{fig:tempered-posterior-p} shows the posterior distribution of the number of components \(p\) for each temperature in an example case.
 
 \begin{figure}[t]
   \myfloatalign
@@ -93,7 +93,7 @@ Regarding the within-model moves, for the parameters that are common to all sub-
 
 \subsection{Initial values and hyperparameters}
 
-We need to specify the initial values for the parameters of all the chains in our sampler. In general, we set these values by sampling from the prior distribution of the corresponding parameters. However, in the functional linear regression case the prior on \((\alpha, \sigma^2)\) is improper, so we use ad-hoc weakly informative distributions for the initial values instead. For \(\alpha\) we consider a normal distribution with mean zero and standard deviation \(10|\bar{Y}_{\text{scaled}}|\), where \(Y_{\text{scaled}}\) is the version of the original response data scaled to have standard deviation unity. For \(\sigma^2\) we use an inverse-gamma distribution with shape parameter \(\delta=2\) and scale parameter \(\xi=\hat\sigma^2_Y/\var(Y)\), where \(\hat \sigma^2_Y\) is a rough estimate of an acceptable error in the scale of \(Y\). This estimation is done is practice as two order of magnitudes less than \(|\bar{Y}|\).
+We need to specify the initial values for the parameters of all the chains in our sampler. In general, we set these values by sampling from the prior distribution of the corresponding parameters. However, in the functional linear regression case the prior on \((\alpha, \sigma^2)\) is improper, so we use \textit{ad hoc} weakly informative distributions for the initial values instead. For \(\alpha\) we consider a normal distribution with mean zero and standard deviation \(10|\bar{Y}_{\text{scaled}}|\), where \(Y_{\text{scaled}}\) is the version of the original response data scaled to have standard deviation unity. For \(\sigma^2\) we use an inverse-gamma distribution with shape parameter \(\delta=2\) and scale parameter \(\xi=\hat\sigma^2_Y/\var(Y)\), where \(\hat \sigma^2_Y\) is a rough estimate of an acceptable error in the scale of \(Y\). This estimation is done is practice as two order of magnitudes less than \(|\bar{Y}|\).
 
 One benefit of the reversible jump approach is that the algorithm only requires the specification of a few hyperparameters, irrespective of the underlying dimension. This contrasts to, say, the \(O(D^2)\) degrees of freedom corresponding to the covariance matrix of a \(D\)-dimensional jump distribution in Metropolis--Hastings. Some relevant hyperparameters include the burn-in period for the chains (the number of initial samples discarded), the number of actual steps, the number of chains, and the number of temperatures for parallel tempering. With sufficient computing power we could perform a grid search to find the best values for these hyperparameters, but we decided to use a fixed set of values due to execution time constraints.
 
@@ -103,9 +103,9 @@ A well-known issue that arises when using \acs{MCMC} methods in finite mixture m
 
 Moreover, the use of transdimensional samplers exacerbates this problem, since the change in dimension can further disrupt the internal ordering of the components \citep[see][]{roodaki2014relabeling}. However, this phenomenon is perhaps surprisingly a condition for the convergence of the \acs{MCMC} method: as pointed out by many authors \citep[e.g.][]{celeux2000computational}, a lack of switching would indicate that not all modes of the posterior distribution were being explored by the sampler. For this reason, many ad-hoc solutions revolve around post-processing and relabeling the samples to eliminate the switching effect, but they generally do not prevent it from happening in the first place.
 
-The most straightforward solutions consist on imposing an artificial identifiability constraint on the parameters to break the symmetry of their posterior distributions; see \citet{jasra2005markov} and references therein. A common approach that seems to work well is to simply enforce an ordering in the parameters in question, which in our case would mean requiring for example that \(\beta_i < \beta_j\) for \(i < j\), or the analogous with the times in \(\tau\). We have implemented a variation of this method described in \citet{simola2021approximate}, which works by post-processing the samples and relabeling the components to satisfy the order constraint mentioned above, choosing either \(b\) or \(\tau\) depending on which set of ordered parameters would produce the largest separation between any two of them (suitably averaged across all iterations of the chains). This is an area of ongoing research, and thus there are other, more complex relabeling strategies, both deterministic and probabilistic. A summary of several such methods can be found for example in \citet{sperrin2010probabilistic} or \citet{rodriguez2014label}.
+The most straightforward solutions involve imposing an artificial identifiability constraint on the parameters to break the symmetry of their posterior distributions; see \citet{jasra2005markov} and references therein. A common approach that seems to work well is to simply enforce an ordering in the parameters in question, which in our case would mean requiring for example that \(\beta_i < \beta_j\) for \(i < j\), or the analogous with the times in \(\tau\). We have implemented a variation of this method described in \citet{simola2021approximate}, which works by post-processing the samples and relabeling the components to satisfy the order constraint mentioned above, choosing either \(b\) or \(\tau\) depending on which set of ordered parameters would produce the largest separation between any two of them (suitably averaged across all iterations of the chains). This is an area of ongoing research, and thus there are other, more complex relabeling strategies, both deterministic and probabilistic. A summary of several such methods can be found for example in \citet{sperrin2010probabilistic} or \citet{rodriguez2014label}.
 
-In the testing case of Chapter~\ref{ch:functional-testing}, however, label switching is not a practical concern for two reasons. First, as noted in Section~\ref{sec:rkhs-test}, we impose an ordering on the time instants, breaking the symmetry and identifying a unique labeling. Second, and more importantly, most posterior quantities of interest are identifiable in the sense that they depend on the mean function parametrization \(\mu_\theta(\cdot) = \sum_{j} \beta_j K(t_j, \cdot)\), which is invariant under relabeling, so the functionals we report would be unchanged even if we did not impose an ordering.
+In the testing case of Chapter~\ref{ch:functional-testing}, however, label switching is not a practical concern for two reasons. First, as noted in Section~\ref{sec:rkhs-test}, we impose an ordering on the time instants, breaking the symmetry and identifying a unique labeling. Second, and more importantly, most posterior quantities of interest are identifiable in the sense that they depend on the mean function parametrization \(\mu_\theta(\cdot) = \sum_{j} \beta_j K(t_j, \cdot)\), which is invariant under relabeling.
 
 \section{Practical notes for implementation}
 

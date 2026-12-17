@@ -16,7 +16,7 @@ Our main contribution is the proposal of a Bayesian approach for inference in th
 
 \section{Reproducing kernel models for functional regression}
 
-In principle, the functional \acs{RKHS} models contemplated in this work are those obtained by considering a functional parameter \(\beta \in \Hcal(K)\) and replacing the scalar product for \(\dotprod{X}{\beta}_K\) in the \(L^2\)-models~\eqref{eq:l2-linear-model} and~\eqref{eq:l2-logistic-model}, which has tangible benefits both in theory and practice on account of the \acs{RKHS} properties. However, to further simplify things we will follow a parametric approach and suppose that \(\beta\) is in fact a member of the dense subspace \(\Hcal_0(K)\) defined in~\eqref{eq:h0}, i.e.:
+In principle, the functional \acs{RKHS} models contemplated in this work are those obtained by considering a functional parameter \(\beta \in \Hcal(K)\) and replacing the scalar product with \(\dotprod{X}{\beta}_K\) in the \(L^2\)-models~\eqref{eq:l2-linear-model} and~\eqref{eq:l2-logistic-model}, which has tangible benefits both in theory and practice on account of the \acs{RKHS} properties. However, to further simplify things we will follow a parametric approach and suppose that \(\beta\) is in fact a member of the dense subspace \(\Hcal_0(K)\) defined in~\eqref{eq:h0}, that is,
 \begin{equation}\label{eq:beta}
   \beta(\cdot) = \sum_{j=1}^p \beta_j K(t_j, \cdot).
 \end{equation}
@@ -59,18 +59,18 @@ A simple and intuitive prior distribution \(\Pi\) for the parameter vector \(\th
     \Pi(\alpha,\sigma^2) & \propto            & \dfrac{1}{\sigma^2},   &
   \end{array}
 \end{equation}
-where  \(\pi\) is any discrete distribution on \(\N\) (e.g.~uniform on a given finite subset) and \(\eta^2 \in \R^+\) is a hyperparameter of the model that depends strongly on the expected scale of the data. On the one hand, note the use of a joint prior distribution on \(\alpha\) and \(\sigma^2\), which is a widely used noninformative prior known as Jeffreys' prior \citep{jeffreys1946invariant}. One should be wary of the Lindley's paradox when assigning improper priors \citep[see][]{robert2014jeffreys}, but since the two parameters involved are common to all possible values of \(p\), this formulation should not present difficulties. On the other hand, the prior on the coefficients \(\beta_j\) (which are interchangeable when coupled with their respective \(t_j\)) is deliberately kept simple and independent of \(p\), as this will greatly speed up and simplify the posterior computations later on. Nevertheless, the methods presented hereafter could be adapted to more complicated and dependent priors without too much trouble.
+where  \(\pi\) is any discrete distribution on \(\N\) (e.g.~uniform on a given finite subset) and \(\eta^2 \in \R^+\) is a hyperparameter of the model that depends strongly on the expected scale of the data. On the one hand, note the use of a joint prior distribution on \(\alpha\) and \(\sigma^2\), which is a widely used noninformative prior known as Jeffreys' prior \citep{jeffreys1946invariant}. One should be wary of Lindley's paradox when assigning improper priors \citep{robert2014jeffreys}, but since the two parameters involved are common to all possible values of \(p\), this formulation should not present difficulties (and, in any case, we can choose a proper prior without altering the overall scheme). On the other hand, the prior on the coefficients \(\beta_j\) (which are interchangeable when coupled with their respective \(t_j\)) is deliberately kept simple and independent of \(p\), as this will greatly speed up and simplify the posterior computations later on. Nevertheless, the methods presented hereafter could be adapted to more complicated and dependent priors without too much trouble.
 
 \subsubsection*{Posterior distribution}
 
 Even though we cannot compute the posterior distribution in closed form, we can derive a function proportional to it. A standard algebraic manipulation using Bayes's formula yields the following result.
 
 \begin{proposition}
-  Under the linear \acs{RKHS} model~\eqref{eq:rkhs-model-linear-2} and the prior distribution~\eqref{eq:prior-linear}, the log-posterior distribution up to an additive constant is given by
+  Under the linear \acs{RKHS} model~\eqref{eq:rkhs-model-linear-2} and the prior specification~\eqref{eq:prior-linear}, assuming that the posterior distribution is proper, its log-density is given, up to an additive constant \(C\in\R\), by
   \begin{align*}
-    \log\Pi_n(\theta\mid \mathcal D_n) \propto & -\frac{1}{2}\left(\frac{\|b_p\|^2}{\eta^2} + \frac{\|Y_{1:n} - \alpha 1_n - \mathcal X_{\tau_p} b_p\|^2}{\sigma^2} \right)\\
+    \log\Pi_n(\theta\mid \mathcal D_n) = & -\frac{1}{2}\left(\frac{\|b_p\|^2}{\eta^2} + \frac{\|Y_{1:n} - \alpha 1_n - \mathcal X_{\tau_p} b_p\|^2}{\sigma^2} \right)\\
     &- (n+2)\log \sigma - p\log \eta\\
-    &- \frac{p}{2}\log(2\pi) + \log \Pi(p),
+    &- \frac{p}{2}\log(2\pi) + \log \Pi(p) + C,
   \end{align*}
   where \(Y_{1:n}=(Y_1,\dots,Y_n)'\), \(1_n\) is an \(n\)-dimensional vector of ones, and \(\mathcal X_{\tau_p}\) is the data matrix \(\{X_i(t_j): i=1,\dots,n,\, j=1,\dots,p\}\).
 \end{proposition}
@@ -113,13 +113,13 @@ The scaled Student's \(t\) and Cauchy distributions represent robust and weakly 
 The posterior distribution in the logistic case is again derived via Bayes' formula.
 
 \begin{proposition}
-  Under the logistic \acs{RKHS} model~\eqref{eq:rkhs-model-logistic-2} and the prior distribution~\eqref{eq:prior-logistic}, the log-posterior distribution up to an additive constant is
+  Under the logistic \acs{RKHS} model~\eqref{eq:rkhs-model-logistic-2} and the prior specification~\eqref{eq:prior-logistic}, the log-posterior density up to an additive constant \(C\in\R\) is
   \begin{align*}
-    \log \Pi_n(\theta \mid \mathcal D_n) \propto & \sum_{i=1}^n \biggl[Y_i \left(\alpha + \dotprod{X_i}{\beta}_K\right)\\
+    \log \Pi_n(\theta \mid \mathcal D_n) = & \sum_{i=1}^n \biggl[Y_i \left(\alpha + \dotprod{X_i}{\beta}_K\right)\\
     & - \log\left(1 + \exp\left\{\alpha +\dotprod{X_i}{\beta}_K\right\}\right) \biggr]\\
     & - 3\sum_{j=1}^p \log(4\beta_j^2 + 125)\\
     & + p \left[\frac{15}{2}\log 5 + 4 \log 2 - \log (3\pi)\right]\\
-    & - \log(100 + \alpha^2) + \log \Pi(p),
+    & - \log(100 + \alpha^2) + \log \Pi(p) + C,
   \end{align*}
   where \(\beta(\cdot)=\sum_{j=1}^p \beta_j K(t_j, \cdot)\) and \(\dotprod{X_i}{\beta}_K = \sum_{j=1}^p \beta_j X_i(t_j)\).
 \end{proposition}
@@ -138,13 +138,13 @@ of the posterior distribution \(\Pi_n(\theta| \mathcal D_n)\), each possibly of 
 
 \subsection{One-stage methods}
 
-In these methods we essentially make use of the so-called posterior predictive distribution, and they are in turn divided in two approaches.
+In these methods we essentially make use of the so-called posterior predictive distribution, and they are in turn divided into two approaches.
 
   \paragraph{Weighted sum (W-PP)} The first idea involves utilizing all available information by summarizing and aggregating every individual \acs{RKHS} response. We start by considering a point summary statistic \(g\) (such as the mean, median or mode) and consolidating the predictions from all sub-models, each having distinct dimension. Then, we bring together these predictions through a weighted sum, in which the weights correspond to the relative frequencies of the corresponding values of \(p\) (their approximate posterior):
   \[
   \hat Y = \sum_{p} \hat\Pi_n(p\mid\mathcal D_n) g\left(\{F(X_{\text{test}}, \theta^{(r)})\}_{r:p^{(r)}=p}\right),
   \]
-  where \(\hat \Pi_n(p|\mathcal D_n) = R^{-1}\sum_r \mathds 1\{p^{(r)}=p\}\). In the logistic case, we employ the usual thresholding procedure to convert the final probability to a binary class label in \(\{0,1\}\). Note that this approach is reminiscent of posterior factorization \(\Pi_n(\theta|\mathcal D_n) = \sum_{p}\Pi_n(p|\mathcal D_n)\Pi_n(\tau,b,\alpha,\sigma^2|p, \mathcal D_n)\). We shall see in Section~\ref{sec:results-bfr} that this method produces the best results in practice.
+  where \(\hat \Pi_n(p|\mathcal D_n) = R^{-1}\sum_r \mathds 1\{p^{(r)}=p\}\). In the logistic case, we employ the usual thresholding procedure to convert the final probability to a binary class label in \(\{0,1\}\). We shall see in Section~\ref{sec:results-bfr} that this method produces the best results in practice.
 
   \paragraph{Maximum a posteriori (MAP-PP)} We also consider a \acf{MAP} strategy, where only the most probable sub-model is used and the rest of the samples are discarded. In this case, denoting \(\hat p = \arg\max_p \hat\Pi_n(p|\mathcal D_n)\), predictions are computed as 
   \[
@@ -171,14 +171,14 @@ where \(\hat \tau_{p}=(\hat t_1, \dots ,\hat t_p)=g(\{\tau^{(r)}\}_{r:p^{(r)}=p}
 
 This section explores the theoretical foundations of our Bayesian models in the context of predictive inference. In particular, we establish results grounded in the theory of posterior consistency introduced in Section~\ref{sec:posterior-consistency-intro}, which provide rigorous justification for the reliability of these functional models in asymptotic settings (from a frequentist perspective). We focus on the linear case, but the results we obtain generally hold \textit{mutatis mutandis} in the logistic case. All technical details and proofs are deferred to Section~\ref{sec:proofs-bfr}.
 
-Recall that in our functional linear model the data is an i.i.d.\ sample \((X_1, Y_1), \ldots, (X_n, Y_n)\) of a random vector \((X,Y)\), where \(X=X(t)\) is a second-order stochastic process taking values in \(\mathcal X=\mathcal C[0,1]\), and \(Y\) is a random variable taking values in \(\mathcal Y=\R\). The parameter space is the disjoint union \(\Theta=\bigcup_p \Theta_p\), defined in~\eqref{eq:theta-parameter-space-bfr}, so that each \(\theta\in\Theta\) belongs to exactly one of the \(\Theta_p\). As usual, we equip both \(\mathcal X \times \mathcal Y\) and \(\Theta\) with their respective Borel sigma-algebras, and observe that both are Polish spaces.
+Recall that in our functional linear model the data consist of an i.i.d.\ sample \((X_1, Y_1), \ldots, (X_n, Y_n)\) of a random object \((X,Y)\), where \(X=X(t)\) is a second-order stochastic process taking values in \(\mathcal X=\mathcal C[0,1]\), and \(Y\) is a random variable taking values in \(\mathcal Y=\R\). The parameter space is the disjoint union \(\Theta=\bigcup_p \Theta_p\), defined in~\eqref{eq:theta-parameter-space-bfr}, so that each \(\theta\in\Theta\) belongs to exactly one of the \(\Theta_p\). As usual, we equip both \(\mathcal X \times \mathcal Y\) and \(\Theta\) with their respective Borel sigma-algebras, and observe that both are Polish spaces.
 
 Let \(\pp_{\theta}(X,Y)\) be the joint data distribution in terms of \(\theta\in\Theta\), and note that formally it factorizes as \(\pp_{\theta}(X,Y)\equiv\qq_X \pp_\theta(Y|X)\). Here \(\qq_X\) is the distribution of the process \(X\) on path space, and in our \acs{RKHS} setting, \(\pp_\theta(Y|X)\) is the normal distribution \(\mathcal N(\alpha + \sum_{j=1}^p \beta_j X(t_j),\, \sigma^2)\). Moreover, for convenience, define \((X,Y)_{1:\infty} := (X_1, Y_1), (X_2, Y_2), \dots\) and \((X,Y)_{1:n} := (X_1,Y_1), (X_2, Y_2), \dots, (X_n, Y_n)\). The full hierarchical model under consideration is
 \begin{equation}\label{eq:model-linear}
   \begin{split}
     \text{(no.\ of components)}\quad & p \sim \pi,                                                                                    \\
-    \text{(component times)}\quad    & \tau \mid p \sim \mathfrak{T}_p,                                                                     \\
-    \text{(impact points)}\quad   & b \mid p \sim \mathfrak{B}_p,                                                                        \\
+    \text{(impact points)}\quad    & \tau \mid p \sim \mathfrak{T}_p,                                                                     \\
+    \text{(coefficients)}\quad   & b \mid p \sim \mathfrak{B}_p,                                                                        \\
     \text{(intercept)}\quad          & \alpha \sim \Gamma,                                                                                     \\
     \text{(error variance)}\quad     & \sigma^2 \sim \Delta,                                                                                   \\
     \text{(observed data)}\quad      & (X,Y)_{1:n} \mid \theta \sim \pp_{\theta}(X,Y) \quad \text{i.i.d.},
@@ -266,7 +266,7 @@ where \(\Pi_{\mathcal F}\) is a prior distribution on the parameter class \(\mat
 
 The idea now is to apply Theorem~\ref{th:consistency-hellinger} to obtain posterior consistency with respect to the Hellinger distance \(d_H\). Looking at the form of the parameter space \(\Theta\) in~\eqref{eq:theta-parameter-space-bfr}, a natural choice for the sieves is 
 \[
-\Theta_n = \bigcup_{p=1}^{p_n} \Theta_p\quad \text{and}\quad  \mathcal F_n=\left\{f_\theta\in\mathcal F: \theta \in \Theta_n\right\},
+\Theta_{(n)} = \bigcup_{p=1}^{p_n} \Theta_p\quad \text{and}\quad  \mathcal F_n=\left\{f_\theta\in\mathcal F: \theta \in \Theta_{(n)}\right\},
 \]
 for \(n\geq 1\), where \(p_n=O(h(n))\) and \(h(n)\to \infty\) is a function to be determined later. Moreover, to keep the conditions as simple as possible, it is more convenient to work with compact parameter spaces \(\Theta_p\) and adapt the prior distributions in~\eqref{eq:model-linear} accordingly; we assume this is so for the remainder of the section. 
 
@@ -317,14 +317,14 @@ To conclude, observe that these results are valid for the functional \acs{RKHS} 
 
 \subsubsection*{On the smoothness requirements}
 
-Note that~\ref{cond:condition-schwartz-X} guarantees, via Kolmogorov's continuity theorem, that the sample paths of \(X\) (after an eventual modification) are continuous functions. Apart from somewhat trivial examples, such as a deterministic process or a linear random process, we can show that processes with a sufficiently smooth covariance satisfy our requirements.
+Note that~\ref{cond:condition-schwartz-X} guarantees, via Kolmogorov's continuity theorem, that the sample paths of \(X\) (after an eventual modification) are continuous functions. Apart from somewhat trivial examples, such as a deterministic process or a linear random process, we can show that processes with a sufficiently smooth covariance satisfy \ref{cond:condition-schwartz-X}.
 
 \begin{lemma}\label{lemma:mean-square-lipschitz}
   \marginproof{proof:mean-square-lipschitz}
   If the covariance function \(K\) of the process \(X\) is twice-continuously differentiable and \(\E[X(t)]=0\) for all \(t\in[0,1]\), then \(X\) is mean-square Lipschitz continuous.
 \end{lemma}
 
-Note that the above requirement is by no means a necessary one. For example, given a second-order stochastic process \(\{W(t): t \in [0,1]\}\) with zero mean, we can consider the integrated process
+Note that the above requirement is by no means a necessary one. For example, given a second-order stochastic process \(\{W(t): t \in [0,1]\}\) with zero mean, we can consider the integrated process\footnote{This construction can be modified so that \(K_X(t,s)\) is strictly positive definite as well.}
 \[
   X(t)=\int_0^t W(u)\, du, \quad t\in [0,1].
 \]
@@ -332,7 +332,7 @@ If \(K_W(t,s)=\E[W(t)W(s)]\) is uniformly bounded above by a constant \(L>0\) on
 \[
   \E\left[(X(t) - X(s))^2\right] = \int_s^t \int_s^t \E[W(u)W(v)]\, du\,dv \leq L(t-s)^2.
 \]
-For example, we might take \(W(t)\) to be a standard Brownian motion, an Ornstein--Uhlenbeck process or, in general, any second-order process with a continuous covariance function. In any case, by virtue of Lemma~\ref{lemma:mean-square-lipschitz} we can always pre-process the trajectories so that they are regular enough for the conditions to hold, considering for instance the convolution with a smooth kernel.
+For example, we might take \(W(t)\) to be a standard Brownian motion, an Ornstein--Uhlenbeck process or, in general, any second-order process with a continuous covariance function. In any case, by virtue of Lemma~\ref{lemma:mean-square-lipschitz} we can always preprocess the trajectories so that they are regular enough for the condition to hold, considering for instance the convolution with a smooth kernel.
 
 
 \section{Experimental results and analysis}\label{sec:results-bfr}
@@ -346,9 +346,9 @@ The Python library used to perform the \acs{RJMCMC} approximation is \slsc{Eryn}
 For the simulations we consider 200 training samples and 100 testing samples, with functional regressors measured on an equispaced grid of 100 points on \([0, 1]\). Furthermore, we choose a set of functional regressors common to linear and logistic regression problems. They are four zero-mean \acf{GPs}, each with a different covariance function:
 \begin{itemize}
   \item A Brownian motion (\slsc{BM}), with kernel \(K_1(t,s)=\min\{t,s\}\) (excluding the origin to ensure strict positive definiteness).
-  \item A fractional Brownian motion (\slsc{fBM}), with Hurst parameter \(H=0.8\) and kernel \(K_2(t,s)=1/2(s^{2H} + t^{2H} - |t-s|^{2H})\).
+  \item A fractional Brownian motion (\slsc{fBM}), with Hurst parameter \(H=0.8\) and kernel \(K_2(t,s)=1/2(s^{2H} + t^{2H} - |t-s|^{2H})\), excluding the origin.
   \item An Ornstein--Uhlenbeck process (\slsc{OU}), with kernel \(K_3(t,s)=e^{-|t-s|}\).
-  \item A \acs{GP} with a squared exponential kernel (\slsc{SE}), also known as Gaussian kernel, given by \(K_4(t,s)=e^{-(t-s)^2/2\xi^2}\) with \(\xi=0.2\). 
+  \item A \acs{GP} with a squared exponential kernel (\slsc{SE}), also known as Gaussian kernel, given by \(K_4(t,s)=e^{-(t-s)^2/(2\xi^2)}\) with \(\xi=0.2\). 
 \end{itemize}
 
 \paragraph{Linear regression data sets} We employ three different types of simulated data sets, with a common value of \(\alpha=5\) for the intercept and \(\sigma^2=0.5\) for the error variance.
@@ -361,7 +361,7 @@ For the simulations we consider 200 training samples and 100 testing samples, wi
   \[
     Y = 5 + \int_0^1 X(t)\log(1+4t)\, dt + \epsilon.
   \]
-  \item A non-Gaussian regressor variable, specifically a geometric Brownian motion (\slsc{GBM}), given by \(X(t)=\exp\{\BM(t)\}\), where \(\BM(t)\) is a standard Brownian motion. We consider the same \acs{RKHS} and \(L^2\) response variables as above.
+  \item A non-Gaussian regressor variable, specifically a geometric Brownian motion (\slsc{GBM}), given by \(X(t)=\exp\{\BM(t)\}\), where \(\BM(t)\) is a standard Brownian motion (excluding the origin). We consider the same \acs{RKHS} and \(L^2\) response variables as above.
 \end{itemize}
 As for the real data experiments, we use the Tecator data set \citep{borggaard1992optimal} to predict fat content based on near-infrared absorbance curves of 193 meat samples, as well as what we call the Moisture \citep{kalivas1997two} and Sugar \citep{bro1999exploratory} data sets. The first consists of near-infrared spectra of 100 wheat samples and the objective is to predict the samples' moisture content, whereas the second contains 268 samples of sugar fluorescence data in order to predict ash content. The regressors of the three data sets are measured on a grid of 100, 101 and 115 equispaced points on \([0, 1]\), respectively.
 
@@ -391,15 +391,15 @@ In the linear regression case, we have chosen the following algorithms:
 
 \begin{itemize}
   \item Partial least squares regression (\slsc{PLS1}), as in \citet{abdi2010partial}.
-  \item Linear least squares with \(l^1\) regularization (\slsc{Lasso}).
+  \item Linear least squares with \(\ell^1\) regularization (\slsc{Lasso}).
   \item Functional partial least squares regression through basis expansion (\slsc{FPLS} and \slsc{FPLS1}), implemented as in \citet{aguilera2010using}.
   \item Standard \(L^2\) functional linear regression model with fixed basis expansion and regularization (\slsc{FLin}).
   \item Functional partial least squares regression (\slsc{APLS}), proposed by \citet{delaigle2012methodology}.
   \item Partial least squares for dimension reduction (\slsc{PLS}).
   \item Principal component analysis for dimension reduction (\slsc{PCA}).
-  \item Dummy variable selection method (\slsc{Manual}), with a pre-specified number of components equispaced on \([0, 1]\).
+  \item Dummy variable selection method (\slsc{Manual}), with a prespecified number of components equispaced on \([0, 1]\).
   \item Functional principal component analysis (\slsc{FPCA}).
-  \item Linear least squares with \(l^2\) regularization (\slsc{Ridge}). This is used as the multiple regression that follows variable selection or dimensionality reduction methods.
+  \item Linear least squares with \(\ell^2\) regularization (\slsc{Ridge}). This is used as the multiple regression that follows variable selection or dimensionality reduction methods.
 \end{itemize}
 
 In the logistic regression case, all the variable selection and dimension reduction techniques from above were also considered, with the addition of the following classification methods:
@@ -413,15 +413,15 @@ In the logistic regression case, all the variable selection and dimension reduct
   \item Functional \(K\)-nearest neighbors classifier with the \(L^2\)-distance (\slsc{FKNN}).
   \item \acs{RKHS}-based variable selection and classification method (\slsc{RKVS}), proposed by \citet{berrendero2018use}.
   \item Functional partial least squares used as a dimension reduction method in combination with the nearest centroid algorithm (\slsc{APLS+NC}), as proposed by \citet{delaigle2012achieving}.
-  \item Standard multiple logistic regression with \(l^2\) regularization (\slsc{Log}). This is used as a one-stage method and also as the multiple regression that follows variable selection or dimensionality reduction methods.
+  \item Standard multiple logistic regression with \(\ell^2\) regularization (\slsc{Log}). This is used as a one-stage method and also as the multiple regression that follows variable selection or dimensionality reduction methods.
   \item Quadratic discriminant analysis (\slsc{QDA}).
 \end{itemize}
 
-The main hyperparameters of all these algorithms were selected by 10-fold cross-validation, and for those that have a number of components to select, we set 10 as the maximum value so that comparison with our own methods are fair. In particular, regularization parameters are searched among 20 values in the logarithmic space \([10^{-4}, 10^4]\), the number of basis elements for cubic spline bases is in \(\{4,5,\dots,10\}\), the number of basis elements for Fourier bases is one of \(\{1,3,5,7,9\}\), and the number of neighbors in the KNN classifier is in \(\{3,5,7,9,11,13\}\). Most algorithms have been taken from the Python libraries \slsc{scikit-learn} \citep{pedregosa2011scikit} and \slsc{scikit-fda} \citep{ramos2024scikit}, the first oriented to machine learning in general and the second to \acs{FDA} in particular. However, some methods were not found in these packages and had to be implemented from scratch. This is the case of the \slsc{FLDA}, \slsc{FPLS} and \slsc{APLS} methods, which we coded following the corresponding articles.
+The main hyperparameters of all these algorithms were selected by 10-fold cross-validation, and for those that have a number of components to select, we set 10 as the maximum value so that comparisons with our own methods are fair. In particular, regularization parameters are searched among 20 values in the logarithmic space \([10^{-4}, 10^4]\), the number of basis elements for cubic spline bases is in \(\{4,5,\dots,10\}\), the number of basis elements for Fourier bases is one of \(\{1,3,5,7,9\}\), and the number of neighbors in the KNN classifier is in \(\{3,5,7,9,11,13\}\). Most algorithms have been taken from the Python libraries \slsc{scikit-learn} \citep{pedregosa2011scikit} and \slsc{scikit-fda} \citep{ramos2024scikit}, the first oriented to machine learning in general and the second to \acs{FDA} in particular. However, some methods were not found in these packages and had to be implemented from scratch. This is the case of the \slsc{FLDA}, \slsc{FPLS} and \slsc{APLS} methods, which we coded following the corresponding articles.
 
 \subsection{Numerical results}
 
-We have adopted a visual approach to presenting the experimentation results, using colored graphs to help visualize them. In each case, the mean and standard deviation of the score obtained across the 10 independent runs is shown, depicting our methods in \firstcolor{blue} and the comparison algorithms in \secondcolor{green}. We also show the global mean of all the comparison algorithms with a dashed vertical line, excluding extreme negative results to avoid distortion. Moreover, we separate one-stage and two-stage methods, the latter being the ones that perform variable selection or dimension reduction prior to a multiple linear/logistic regression method (represented with ``\slsc{+r}''/``\slsc{+l}'' in the figures). We name our methods according to the acronyms described in Section~\ref{sec:prediction-bfr}. The same results are presented in the usual tabular format in Appendix~\ref{app:tables-bfr}.
+We have adopted a visual approach to presenting the experimentation results, using colored graphs to help visualize them. In each case, the mean and standard error of the score obtained across the 10 independent runs are shown, depicting our methods in \firstcolor{blue} and the comparison algorithms in \secondcolor{green}. We also show the global mean of all the comparison algorithms with a dashed vertical line, excluding extreme negative results to avoid distortion. Moreover, we separate one-stage and two-stage methods, the latter being the ones that perform variable selection or dimension reduction prior to a multiple linear/logistic regression method (represented with ``\slsc{+r}''/``\slsc{+l}'' in the figures). We name our methods according to the acronyms described in Section~\ref{sec:prediction-bfr}. The same results are presented in the usual tabular format in Appendix~\ref{app:tables-bfr}.
 
 \subsubsection*{Functional linear regression}
 
@@ -448,7 +448,7 @@ The comparison results for non-Gaussian data can be seen in Figure~\ref{fig:reg_
 \begin{figure}[tbp]
   \myfloatalign
   \includegraphics[width=.675\textwidth]{reg_non_gp}
-  \caption[Functional linear regression experiments: synthetic data with non-Gaussian regressors]{Mean and standard error of \acs{RMSE} of predictors (lower is better) for 10 runs with \slsc{GBM} regressors. In the first column the response obeys a linear \(L^2\)-model, while in the second columns it follows a linear \acs{RKHS} model.}\label{fig:reg_non_gp}
+  \caption[Functional linear regression experiments: synthetic data with non-Gaussian regressors]{Mean and standard error of \acs{RMSE} of predictors (lower is better) for 10 runs with \slsc{GBM} regressors. In the first column the response obeys a linear \(L^2\)-model, while in the second column it follows a linear \acs{RKHS} model.}\label{fig:reg_non_gp}
 \end{figure}
 
 \begin{figure}[tbp]
@@ -459,9 +459,9 @@ The comparison results for non-Gaussian data can be seen in Figure~\ref{fig:reg_
 
 \FloatBarrier{}
 
-Lastly, Figure~\ref{fig:reg_real} depicts the results for the real data sets, where we can see that the performance of our one-stage methods is about the same as that of the comparison methods. However, our variable selection methods are somewhat worse that the reference methods, although not by a wide margin. We have to bear in mind that real data are more complex and noisy than simulated data, and it is possible that after a suitable pre-preprocessing we would have obtained better results. Nonetheless, our goal was to perform a general comparison with a uniform methodology, without focusing too much on the specifics of any particular data set.
+Lastly, Figure~\ref{fig:reg_real} depicts the results for the real data sets, where we can see that the performance of our one-stage methods is about the same as that of the comparison methods. However, our variable selection methods are somewhat worse than the reference methods, although not by a wide margin. We have to bear in mind that real data are more complex and noisy than simulated data, and it is possible that after a suitable prepreprocessing we would have obtained better results. Nonetheless, our goal was to perform a general comparison with a uniform methodology, without focusing too much on the specifics of any particular data set.
 
-On another note, we see that some of our Bayesian models have a higher standard deviation, partly because there is an intrinsic randomness in the sampling mechanism, which can be the cause of the occasional worse performance. In relation to this, we observe that the methods that use the trimmed mean as a summary statistic tend to have a worse score, as this statistic is more sensitive to outliers than the median or the mode, even with the \(10\%\) trimming.
+On another note, we see that some of our Bayesian models have a higher standard error, partly because there is an intrinsic randomness in the sampling mechanism, which can be the cause of the occasional worse performance. In relation to this, we observe that the methods that use the trimmed mean as a summary statistic tend to have a worse score, as this statistic is more sensitive to outliers than the median or the mode, even with the \(10\%\) trimming.
 
 \FloatBarrier{}
 \subsubsection*{Functional logistic regression}
@@ -521,9 +521,9 @@ with \(\varepsilon \sim \mathcal N(0, 0.5)\). This data set is represented in Fi
   \caption[Example of functional regression data set]{Data set with squared exponential \acs{GP} regressors and linear \acs{RKHS} response.}\label{fig:dataset-linear}
 \end{figure}
 
-The first thing we can do is look at arbitrary samples in the last iteration of a few chains, to check that we get reasonable values. Then, we can examine the acceptance rate of all the moves to see that they are not either very low or very high. We can also compute the so-called Gelman--Rubin statistic \citep{gelman1992inference}, which is a quantitative measurement of the convergence of the chains.
+The first thing we can do is look at arbitrary samples in the last iteration of a few chains, to check that we get reasonable values. Then, we can examine the acceptance rate of all the moves to see that they are neither very low nor very high. We can also compute the so-called Gelman--Rubin statistic \citep{gelman1992inference}, which is a quantitative measurement of the convergence of the chains.
 
-Next we proceed with the visual checks. We can look at the flat posterior distribution of all parameters for all values of \(p\) and all the chains aggregated together (Figure~\ref{fig:flat-posterior-linear}), or visualize the posterior of some multidimensional parameters for each \(p\) in a sort of triangular configuration (Figure~\ref{fig:triangular-posterior-linear}). In addition, we can also check the traces of individual parameters for all values of \(p\) (Figure~\ref{fig:trace-plot}). Looking at the traces is useful to check that the chains are mixing well and that they are correctly exploring the parameter space; we can do the same thing with the values of \(p\) (Figure~\ref{fig:trace-p}). 
+Next we proceed with the visual checks. We can look at the pooled posterior distribution of all parameters for all values of \(p\) and all the chains aggregated together (Figure~\ref{fig:flat-posterior-linear}), or visualize the posterior of some multidimensional parameters for each \(p\) in a sort of triangular configuration (Figure~\ref{fig:triangular-posterior-linear}). In addition, we can also check the traces of individual parameters for all values of \(p\) (Figure~\ref{fig:trace-plot}). Looking at the traces is useful to check that the chains are mixing well and that they are correctly exploring the parameter space; we can do the same thing with the values of \(p\) (Figure~\ref{fig:trace-p}). 
 
 \begin{figure}[tbp]
   \myfloatalign
@@ -569,7 +569,7 @@ Lastly, we can perform a posterior predictive check (Figure~\ref{fig:pp-check}).
 \begin{figure}[tbp]
   \myfloatalign
   \includegraphics[width=.775\textwidth]{reg_analysis_pp_check}
-  \caption[Functional regression validation: posterior predictive distribution]{Posterior predictive distribution \(Y|X, \theta^{(r)}\) for each individual chain \(r\), along with the mean of all chains and the actual observed data \(Y\).}\label{fig:pp-check}
+  \caption[Functional regression validation: posterior predictive distribution]{Posterior predictive distribution obtained by depicting the individual conditional predictive distributions \(Y|X, \theta^{(r)}\) for each chain \(r\), along with the mean of all chains and the actual observed data \(Y\).}\label{fig:pp-check}
 \end{figure}
 
 \subsection{Runtime comparison}\label{sec:execution-times-bfr}
@@ -745,7 +745,7 @@ which allows us to express the density of \(Y|X=x, \theta\) in our linear model 
 
 \begin{proof}[Proof of Theorem~\ref{th:consistency-schwartz-linear}]\label{proof:consistency-schwartz-linear}
 
-We need to verify the conditions of Theorem~\ref{th:consistency-hellinger}. As was previously announced, we will be using the sieve of parameters \(\Theta_n = \bigcup_{p=1}^{p_n} \Theta_p\), and the corresponding sieve of densities given by \(\mathcal F_n=\{f_\theta\in \mathcal F: \theta \in \Theta_n\}\). The idea is to select a suitable growth order for the upper limit \(p_n\) in the sieve so that all conditions hold.
+We need to verify the conditions of Theorem~\ref{th:consistency-hellinger}. As was previously announced, we will be using the sieve of parameters \(\Theta_{(n)} = \bigcup_{p=1}^{p_n} \Theta_p\), and the corresponding sieve of densities given by \(\mathcal F_n=\{f_\theta\in \mathcal F: \theta \in \Theta_{(n)}\}\). The idea is to select a suitable growth order for the upper limit \(p_n\) in the sieve so that all conditions hold.
 
 \paragraph{Bounding the metric entropy} First, we claim that there exists \(C^{(p)}>0\) so that \(d_H(f_\theta, f_{\tilde\theta})\leq C^{(p)}\|\theta - \tilde\theta\|\) for all \(\theta, \tilde\theta\) in a fixed (finite-dimensional) \(\Theta_p\). Starting with the function \(\mu_\theta\) and a given trajectory \(x\) of \(X\), rewrite the absolute difference in means as
 \[
@@ -795,9 +795,9 @@ and after reverting the change of variables the denominator can be easily bounde
   d^2_H(f_\theta, f_{\tilde\theta}) \leq C^{(p)} \|\theta - \tilde\theta\|^2,
 \end{equation}
 where \(C^{(p)}>0\) increases linearly with \(p\).
-Next, consider the distance \(d_\Theta\) on \(\Theta\) defined in~\eqref{eq:metric-doob}. From~\eqref{eq:th9-bound3} one can readily verify that \(d_H(f_\theta, f_{\tilde\theta}) \leq C(n) d_\Theta(\theta, \tilde\theta)\) for \(\theta, \tilde\theta \in \Theta_n\), where \(C(n)=O(\sqrt{p_n})\). Moreover, the relationship \(d_\Theta(\theta,\tilde\theta)\leq \|\theta - \tilde\theta\|\) always holds on \(\Theta_p\). Denote by \(R_p\) the diameter of \((\Theta_p, \|\cdot\|)\), and note that each \(\Theta_p\) is contained in a hypercube of dimension \(2p+2\) and length independent of \(p\), say \(\ell\). Then, \(R_p\leq \ell\sqrt{2p+2}\) for all \(p\). Putting it all together and invoking Lemma~\ref{lemma:covering-number}, for sufficiently small \(\epsilon>0\) we have
+Next, consider the distance \(d_\Theta\) on \(\Theta\) defined in~\eqref{eq:metric-doob}. From~\eqref{eq:th9-bound3} one can readily verify that \(d_H(f_\theta, f_{\tilde\theta}) \leq C(n) d_\Theta(\theta, \tilde\theta)\) for \(\theta, \tilde\theta \in \Theta_{(n)}\), where \(C(n)=O(\sqrt{p_n})\). Moreover, the relationship \(d_\Theta(\theta,\tilde\theta)\leq \|\theta - \tilde\theta\|\) always holds on \(\Theta_p\). Denote by \(R_p\) the diameter of \((\Theta_p, \|\cdot\|)\), and note that each \(\Theta_p\) is contained in a hypercube of dimension \(2p+2\) and length independent of \(p\), say \(\ell\). Then, \(R_p\leq \ell\sqrt{2p+2}\) for all \(p\). Putting it all together and invoking Lemma~\ref{lemma:covering-number}, for sufficiently small \(\epsilon>0\) we have
 \begin{align*}
-  N(\epsilon, \mathcal F_n, d_H) & \leq N\left(\epsilon/C(n), \Theta_n, d_\Theta\right)                               \\
+  N(\epsilon, \mathcal F_n, d_H) & \leq N\left(\epsilon/C(n), \Theta_{(n)}, d_\Theta\right)                               \\
   & \leq \sum_{p=1}^{p_n} N\left(\epsilon/C(n), \Theta_p, \|\cdot\|\right)             \\
   & \leq p_n \left(\frac{3C(n)\ell\sqrt{2p_n+2}}{\epsilon}\right)^{2p_n+2}.
 \end{align*}
@@ -809,20 +809,20 @@ Since \(C(n)=O(\sqrt{p_n})\), it suffices to choose \(p_n\) so that \(p_n\log p_
 
 \paragraph{Bounding the prior tail mass} We need to show that the tail mass of the prior decays at least exponentially with \(n\). An initial crude bound on this tail mass in the parameter space is
 \begin{align*}
-  \Pi(\theta \in \Theta \setminus \Theta_n) &= \Pi\left(\theta \in \bigcup_{p=p_n + 1}^\infty \Theta_p\right)\\
+  \Pi(\theta \in \Theta \setminus \Theta_{(n)}) &= \Pi\left(\theta \in \bigcup_{p=p_n + 1}^\infty \Theta_p\right)\\
   &= \sum_{p=p_n+1}^\infty \Pi(\theta \in \Theta_p)\\
   &\leq \sum_{p=p_n+1}^{\infty} \Pi(p).
 \end{align*}
 Since \(\Pi(p)\lesssim \exp\{-\delta p(\log p)^k\}\) for sufficiently large \(p\) and multiplicative constants do not affect the bound, we can work without loss of generality with \(\Pi(p)=\exp\{-\delta p(\log p)^k\}\). Then, we have
 \begin{align*}
-  \Pi(\Theta \setminus \Theta_n) & \leq \sum_{p=p_n+1}^\infty \exp\left\{-\delta p(\log p)^k\right\}                                \\
+  \Pi(\Theta \setminus \Theta_{(n)}) & \leq \sum_{p=p_n+1}^\infty \exp\left\{-\delta p(\log p)^k\right\}                                \\
   & = \sum_{m=1}^\infty \exp\left\{-\delta (p_n+m)(\log (p_n+m))^k\right\}                           \\
   & \leq \sum_{m=1}^\infty \exp\left\{-\delta p_n (\log p_n)^k\right\}\exp\left\{-\delta m (\log p_n)^k\right\} \\
   & = \exp\left\{-\delta p_n (\log p_n)^k\right\} \sum_{m=1}^\infty r_n^m,
 \end{align*}
 where \(r_n=\exp\{-\delta (\log p_n)^k\}<1\). Summing the geometric series, we get
 \begin{equation}\label{eq:proof-infinite-prior-tail-bound}
-  \Pi(\Theta \setminus \Theta_n) \leq \exp\left\{-\delta p_n (\log p_n)^k\right\} \frac{\exp\left\{-\delta (\log p_n)^k\right\}}{1-\exp\left\{-\delta (\log p_n)^k\right\}}.
+  \Pi(\Theta \setminus \Theta_{(n)}) \leq \exp\left\{-\delta p_n (\log p_n)^k\right\} \frac{\exp\left\{-\delta (\log p_n)^k\right\}}{1-\exp\left\{-\delta (\log p_n)^k\right\}}.
 \end{equation}
 Now choose \(p_n \geq \frac{c_1n}{(\log n)^k}\) with \(c_1>0\), and observe that for sufficiently large \(n\) we have
 \[
@@ -834,13 +834,13 @@ Since \(p_n\to\infty\), the fraction in~\eqref{eq:proof-infinite-prior-tail-boun
 \]
 Then, using the lower bounds on \(p_n\) and \(\log p_n\) it follows that eventually
 \begin{align*}
-  \Pi(\Theta \setminus \Theta_n) & \leq c_2 \exp\left\{-\delta p_n (\log p_n)^k\right\}                                                    \\
+  \Pi(\Theta \setminus \Theta_{(n)}) & \leq c_2 \exp\left\{-\delta p_n (\log p_n)^k\right\}                                                    \\
                                  & \leq c_2 \exp\left\{-\delta \frac{c_1 n}{(\log n)^k}\left(\frac{1}{2}\log n\right)^k\right\} \\
                                  & = c_2 \exp\left\{-\tilde{C}n\right\}.
 \end{align*}
 As we said before, multiplicative constants do not significantly affect the bound, so we can absorb \(c_2\) into the exponential. Indeed, observe that \(c_2\leq e^{\xi n}\) for any \(\xi>0\) and \(n\) sufficiently large. Then, we have \(c_2e^{-\tilde{C}n} \leq e^{-(\tilde{C}-\xi)n}\), so it suffices to choose \(C=\tilde{C}-\xi\) with \(\xi\) small enough so that \(C>0\). We still need to translate the bound to the prior on \(\mathcal F \setminus \mathcal F_n\), but this is immediate, since
 \[
-  \Pi_{\mathcal F}(\mathcal F \setminus \mathcal F_n) = \Pi(\theta\in\Theta: f_\theta \in \mathcal F \setminus \mathcal F_n) \leq \Pi(\Theta \setminus \Theta_n).
+  \Pi_{\mathcal F}(\mathcal F \setminus \mathcal F_n) = \Pi(\theta\in\Theta: f_\theta \in \mathcal F \setminus \mathcal F_n) \leq \Pi(\Theta \setminus \Theta_{(n)}).
 \]
 Note that the lower bound \(p_n \gtrsim \frac{n}{(\log n)^k}\) does not contradict the upper bound \(p_n=o(n/\log n)\) needed for the metric entropy condition above. Hence, we can choose an appropriate growth rate for \(p_n\) in our sieve to make both conditions hold simultaneously.
 
@@ -883,11 +883,11 @@ Now we will show that the sequence \(\epsilon_n=Dn^{-\gamma}\) with \(0<\gamma<1
 
 \begin{proof}[Proof of Theorem~\ref{th:contraction-rate-schwartz-linear}]\label{proof:contraction-rate-schwartz-linear}
 
-This time we will consider the same type of sieve as before, namely \(\Theta_n = \bigcup_{p=1}^{p_n}\Theta_p\), but with an upper limit given by
+This time we will consider the same type of sieve as before, namely \(\Theta_{(n)} = \bigcup_{p=1}^{p_n}\Theta_p\), but with an upper limit given by
 \[
   p_n=\left\lfloor\frac{n^{1-2\gamma}}{\log n}\right\rfloor,
 \]
-where \(\lfloor \cdot \rfloor\) is the floor function. As we will see, the conditions imposed in the statement of Theorem~\ref{th:contraction-rate-schwartz-linear} are precisely the ones needed to ensure that the corresponding sieve of densities \(\mathcal F_n=\{f_\theta\in\mathcal F: \theta \in \Theta_n\}\) satisfies the requirements of Theorem~\ref{th:contraction-rate}.
+where \(\lfloor \cdot \rfloor\) is the floor function. As we will see, the conditions imposed in the statement of Theorem~\ref{th:contraction-rate-schwartz-linear} are precisely the ones needed to ensure that the corresponding sieve of densities \(\mathcal F_n=\{f_\theta\in\mathcal F: \theta \in \Theta_{(n)}\}\) satisfies the requirements of Theorem~\ref{th:contraction-rate}.
 
 \paragraph{Bounding the metric entropy} From the reasoning in~\eqref{eq:th9-bound-covering} in the proof of Theorem~\ref{th:consistency-schwartz-linear}, we have the bound
 \[
@@ -910,7 +910,7 @@ Since \(n\epsilon_n^2 =D^2n^{1-2\gamma}\), the conclusion follows for \(D^2>2-2\
 
 \paragraph{Bounding the prior tail mass} Consider without loss of generality that \(\Pi(p)=c_1\exp\{-\delta p \log p\}\), with \(c_1>0\). Then, we have
 \begin{align*}
-  \Pi(\Theta \setminus \Theta_n) & \leq \sum_{p>p_n} c_1\exp\left\{-\delta p \log p\right\}                                                        \\
+  \Pi(\Theta \setminus \Theta_{(n)}) & \leq \sum_{p>p_n} c_1\exp\left\{-\delta p \log p\right\}                                                        \\
   & = c_1\sum_{m=1}^\infty \exp\left\{-\delta (p_n+m) \log(p_n+m)\right\}                                           \\
   & \leq c_1\sum_{m=1}^\infty  \exp\left\{-\delta(p_n+m)\log p_n\right\}                                            \\
   & \leq c_1\exp\left\{-\delta p_n \log p_n\right\} \sum_{m=1}^\infty \left(\exp\left\{-\delta \log p_n\right\}\right)^m       \\
@@ -926,15 +926,15 @@ Since \(p_n\to\infty\), there exists a constant \(c_2>0\) such that
 \]
 Then, using the lower bounds on \(p_n\) and \(\log p_n\) it follows that
 \[
-  \Pi(\Theta \setminus \Theta_n) \leq c_1c_2 \exp\left\{\frac{-\delta (1-2\gamma)}{4}n^{1-2\gamma}\right\}.
+  \Pi(\Theta \setminus \Theta_{(n)}) \leq c_1c_2 \exp\left\{\frac{-\delta (1-2\gamma)}{4}n^{1-2\gamma}\right\}.
 \]
-At this point we integrate \(c_1c_2\) into the exponential, similar to what we did before. Let \(c_3=\delta(1-2\gamma)/4>0\) and choose \(0<\xi<c_3\) such that \(c_1c_2\leq \exp\{\xi n^{1-2\gamma}\}\) for sufficiently large \(n\). Then, if \(c_4=c_3-\xi\), we have \(\Pi(\Theta \setminus \Theta_n) \leq \exp\{-c_4n^{1-2\gamma}\}\). Now, observe that 
+At this point we integrate \(c_1c_2\) into the exponential, similar to what we did before. Let \(c_3=\delta(1-2\gamma)/4>0\) and choose \(0<\xi<c_3\) such that \(c_1c_2\leq \exp\{\xi n^{1-2\gamma}\}\) for sufficiently large \(n\). Then, if \(c_4=c_3-\xi\), we have \(\Pi(\Theta \setminus \Theta_{(n)}) \leq \exp\{-c_4n^{1-2\gamma}\}\). Now, observe that 
 \[
   (C+4)n\epsilon_n^2=(C+4)D^2n^{1-2\gamma},
 \]
 where \(C\) is the constant appearing in condition (ii) of Theorem~\ref{th:contraction-rate}, so it suffices to choose \(C\leq c_4/D^2 -4\) and we are done. It can be easily verified that this upper bound on \(C\) is positive as long as \(\xi\) is chosen small enough:
 \[
-\frac{c_4}{D^2} - 4 > 0 \iff 4D^2 < \frac{\delta(1-2\gamma)}{4} \iff D^2 < \frac{\delta(1-2\gamma)}{16}.
+\frac{c_4}{D^2} - 4 > 0 \iff 4D^2 < \frac{\delta(1-2\gamma)}{4} - \xi.
 \]
 On the other hand, the lower bound \(D^2>2-2\gamma\) imposed earlier gives
 \[

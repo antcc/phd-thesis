@@ -4,7 +4,7 @@
 
 \section{Functional data analysis}
 
-\acf{FDA} has emerged as one of the most active areas of statistical research over the past decades, driven by the increasing availability of data collected over time, space, or other continuous domains. In contrast to classical multivariate statistics, where each data point is a vector, the \acs{FDA} framework treats each observation as a curve, surface, or more general function, typically viewed as a realization of an underlying stochastic process. While in principle the functional data could simply be regarded as a discretized vector in a very high dimension, there are often many advantages in taking into account its functional nature, ranging from modeling the correlation among points that are close in the domain, to extracting information that may be hidden in the derivatives of the function in question (see Figure~\ref{fig:tecator}). As a consequence, numerous proposals have arisen on how to suitably deal with functional data, which essentially explores statistical techniques to process, model and make inference on data varying over a continuum. The monograph by \citet{ramsay2005functional} is generally regarded as a standard reference for the subject, while detailed up-to-date accounts of the theory and applications can be found for example in \citet{hsing2015theoretical}, \citet{horvath2012inference}, or \citet{wang2016functional}.
+\acf{FDA} has emerged as one of the most active areas of statistical research over the past decades, driven by the increasing availability of data collected over time, space, or other continuous domains. In contrast to classical multivariate statistics, where each data point is a vector, the \acs{FDA} framework treats each observation as a curve, surface, or more general function, typically viewed as a realization of an underlying stochastic process. While in principle the functional data could simply be regarded as a discretized vector in a very high dimension, there are often many advantages in taking into account its functional nature, ranging from modeling the correlation among points that are close in the domain, to extracting information that may be hidden in the derivatives of the function in question (see Figure~\ref{fig:tecator}). As a consequence, numerous proposals have arisen on how to suitably deal with functional data, exploring statistical techniques to process, model and make inference on data varying over a continuum. The monograph by \citet{ramsay2005functional} is generally regarded as a standard reference for the subject, while detailed up-to-date accounts of the theory and applications can be found for example in \citet{hsing2015theoretical}, \citet{horvath2012inference}, or \citet{wang2016functional}.
 
 This paradigm shift has enabled more nuanced analyses in diverse fields, including climatology, biomechanics, neuroimaging, and econometrics, where the fundamental units of observation are inherently functional~\citep{ullah2013applications}. Accordingly, there are many recent contributions on how to tackle functional data problems, both from a theoretical and practical standpoint. Chief among them is the approach of reducing the problem to a finite-dimensional one, for example using a truncated basis expansion or spline interpolation methods~\citep{muller2005generalized, aguilera2013comparative}. At the same time, much effort has been put into building a sound theoretical basis for \acs{FDA}, generalizing different frequentist concepts to the infinite-dimensional framework. Examples of this endeavor include the definition of centrality measures and depth-based notions for functional data~\citep{lopez2009concept}, functional analysis of variance tests~\citep{cuevas2004anova}, a functional Mahalanobis distance~\citep{galeano2015mahalanobis, berrendero2020mahalanobis}, or an extension of Fisher's discriminant analysis for random functions~\citep{shin2008extension}, among others.
 
@@ -24,7 +24,7 @@ Throughout this work we will consider a second-order stochastic process \(X=\{X(
 
 The problem of predicting a scalar response from a functional covariate is one that has gained traction over the last few decades, as more and more real-world data is being generated with an ever-increasing level of granularity in the measurements. Even though these problems can be formally stated with almost no differences from their finite-dimensional counterparts, there are some fundamental challenges as well as some subtle drawbacks that emerge as a result of working in infinite dimensions.
 
-The most common scalar-on-function linear regression model is the classical \(L^2\)-model, widely popularized since the first edition (1997) of the pioneering monograph by~\citet{ramsay2005functional}. It can be seen as a generalization of the usual finite-dimensional model, replacing the scalar product in \(\R^D\) for that of the functional space \(L^2[0,1]\):
+The most common scalar-on-function linear regression model is the classical \(L^2\)-model, widely popularized since the first edition (1997) of the pioneering monograph by~\citet{ramsay2005functional}. It can be seen as a generalization of the usual finite-dimensional model, replacing the inner product in \(\R^D\) for that of the functional space \(L^2[0,1]\):
 \begin{equation}\label{eq:l2-linear-model}
   Y = \alpha + \dotprod{X}{\beta}_2 + \epsilon = \alpha + \int_0^1 X(t)\beta(t)\, dt + \epsilon,
 \end{equation}
@@ -50,25 +50,18 @@ To construct the \acs{RKHS} \(\Hcal(K)\) associated with the covariance function
 \begin{equation}\label{eq:h0}
   \Hcal_0(K) = \left\{ \sum_{j=1}^p \beta_j K(t_j, \cdot): p \in \N,\, \beta_j \in \R,\, t_j \in [0, 1] \right\}.
 \end{equation}
-This space is endowed with the inner product 
-\[
-  \dotprod{f}{g}_K = \sum_{j, k} \beta_j \gamma_k K(t_j, s_k),
-\]
-given that \(f(\cdot)=\sum_j \beta_j K(t_j, \cdot) \) and \(g(\cdot)=\sum_k \gamma_k K(s_k, \cdot)\). Then, \(\Hcal(K)\) is defined to be the completion of \(\Hcal_0(K)\) under the norm induced by the scalar product \(\dotprod{\cdot}{\cdot}_K\). As it turns out, functions in this space satisfy the so-called \textit{reproducing property}: 
+For \(f(\cdot)=\sum_j \beta_j K(t_j, \cdot) \) and \(g(\cdot)=\sum_k \gamma_k K(s_k, \cdot)\), this space is endowed with the inner product \(\dotprod{f}{g}_K = \sum_{j, k} \beta_j \gamma_k K(t_j, s_k)\). Then, \(\Hcal(K)\) is defined to be the completion of \(\Hcal_0(K)\) under the norm induced by the inner product \(\dotprod{\cdot}{\cdot}_K\). Moreover, functions in this space satisfy the so-called \textit{reproducing property}: 
 \[
   \dotprod{K(t, \cdot)}{f}_K = f(t),\quad \text{for all }\, f \in \Hcal(K) \text{ and } t \in [0, 1].
 \]
 An important consequence of this identity is that \(\Hcal(K)\) is a space of genuine functions and not of equivalence classes, since the values of the functions at specific time instants are in fact relevant, unlike in \(L^2\)-spaces.
 
-Now, a particularly useful approach in statistics is to regard \(\Hcal(K)\) as an isometric copy of a well-known space related to \(X\). Specifically, via \textit{Loève's isometry} \citep{loeve1948fonctions} one can establish a congruence \(\Psi_X\) between \(\Hcal(K)\) and the closed linear span of the process, \(\bar{\mathcal L}(X)\), in the space of all random variables with finite second moment \citep[see Lemma 1.1 in][]{lukic2001stochastic}. This isometry is essentially the completion of the correspondence
+Now, a particularly useful approach in statistics is to identify the \acs{RKHS} \(\Hcal(K)\) with the Hilbert space generated by the process \(X\). Indeed, when \(X\) is centered, \(\Hcal(K)\) is isometrically isomorphic to the closed linear span of \(X\) in the space of second-order random variables, \(\bar{\mathcal L}(X)\), and this congruence is realized through \textit{Loève's isometry} \citep[Theorem~35]{berlinet2004reproducing}. More generally, if the mean function \(\mu\) belongs to \(\Hcal(K)\), the two spaces are still isomorphic, although the corresponding norms are no longer identical in general \citep[p.~67]{berlinet2004reproducing}. In both cases, the one-to-one mapping \(\Psi_X:\Hcal(K) \to \bar{\mathcal L}(X)\) (which we still call Loève's isometry for simplicity) is obtained by extending by continuity the correspondence
 \begin{equation}\label{eq:loeves-isometry}
-  \sum_{j=1}^p \beta_j X(t_j) \longleftrightarrow \sum_{j=1}^p \beta_j K(t_j, \cdot),
+  \sum_{j=1}^p \beta_j X(t_j) \longleftrightarrow \sum_{j=1}^p \beta_j K(t_j, \cdot).
 \end{equation}
-and can be formally defined, in terms of its inverse, as 
-\[
-  \Psi^{-1}_X(U)(t) = \E\left[U X(t)\right]\quad \text{for } U \in \bar{\mathcal L}(X).
-\]
-Despite the close connection between the process \(X\) and the space \(\Hcal(K)\), special care must be taken when dealing with concrete realizations, since in general the trajectories of \(X\) do not belong to the corresponding \acs{RKHS} with probability one \citep[][Corollary~7.1]{lukic2001stochastic}. As a consequence, the expression \(\dotprod{x}{f}_K\) is ill-defined and lacks meaning when \(f\in\Hcal(K)\) and \(x\) is a realization of \(X\). However, following Parzen's approach in his seminal work \citep[][Theorem~4E]{parzen1961approach}, we can leverage Loève's isometry and identify \(\dotprod{X}{f}_K\) with the random variable in \(\bar{\mathcal L}(X)\) associated with \(f\in \Hcal(K)\), so that \(\dotprod{x}{f}_K \) with \(x=X(\omega)\) is defined as the image \(\Psi_x(f) := \Psi_X(f)(\omega)\). This notation, viewed as a formal extension of the inner product, often proves to be useful and convenient. We adopt this interpretation hereafter.
+
+Despite the close connection between the process \(X\) and the space \(\Hcal(K)\), special care must be taken when dealing with concrete realizations, since in general the trajectories of \(X\) do not belong to the corresponding \acs{RKHS} with probability one \citep[][Corollary~7.1]{lukic2001stochastic}. As a consequence, the expression \(\dotprod{x}{f}_K\) is ill-defined and lacks meaning when \(f\in\Hcal(K)\) and \(x\) is a realization of \(X\). However, following Parzen's approach in his seminal work \citep[]{parzen1961approach}, we can leverage Loève's isometry and identify \(\dotprod{X}{f}_K\) with the random variable in \(\bar{\mathcal L}(X)\) associated with \(f\in \Hcal(K)\), so that \(\dotprod{x}{f}_K \) with \(x=X(\omega)\) is defined as the image \(\Psi_x(f) := \Psi_X(f)(\omega)\). This notation, viewed as a formal extension of the inner product, often proves to be useful and convenient. We adopt this interpretation hereafter, so that expressions of the form \(\dotprod{X}{f}_K\) are to be understood in this generalized sense.
 
 To accommodate a Bayesian framework for functional data, we propose simplified \acs{RKHS} models in which the functional parameter, say \(\beta\), is assumed to belong to \(\Hcal_0(K)\), i.e.,
 \[
@@ -148,7 +141,7 @@ To obtain posterior contraction rates, there is an extension of Theorem~\ref{th:
 \]
 to quantify the Kullback--Leibler property of \(f_0\) in terms of convergence speed. In particular, for \(\epsilon>0\) consider the neighborhood
 \[
-B_2(f_0, \epsilon) = \left\{f\in \mathcal F: \dkl(f_0 \,\|\, f_\theta) < \epsilon^2,\  V_2(f_0, f_\theta) < \epsilon^2\right\}.
+B_2(f_0, \epsilon) = \left\{f_\theta\in \mathcal F: \dkl(f_0 \,\|\, f_\theta) < \epsilon^2,\  V_2(f_0, f_\theta) < \epsilon^2\right\}.
 \]
 
 \begin{theorem}[Theorem~8.9 in \citealp{ghosal2017fundamentals}]\label{th:contraction-rate}

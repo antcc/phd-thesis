@@ -48,15 +48,15 @@ T_{n,p} = n \sum_{j=1}^p \frac{\bar{\xi}_j^2}{\lambda_j},
 \end{equation}
 where normalization by the eigenvalues is introduced to simplify the expression of the null distribution. Indeed, by standard \acs{FPCA} theory, under \(H_0\) and the Gaussian assumption we have \(T_{n,p}\sim \chi^2_p\). Of course, we rarely have access to the true \(K\), so we construct estimates \(\{\hat\lambda_j\}\) and \(\{\hat\phi_j\}\) for the eigenvalues and eigenfunctions via the (truncated) spectral decomposition of the empirical covariance \(\hat C_n\), and then compute an approximate \(\hat T_{n,p}\) plugging in the estimated values into~\eqref{eq:l2-fpca-scores} and~\eqref{eq:statistic-l2-fpca}. Under mild assumptions (finite fourth moments, distinctness of the true eigenvalues), it can be shown that \(\hat T_{n,p}\to\chi^2_p\) in distribution as \(n\to\infty\) \citep[Theorem~5.3]{horvath2012inference}, so asymptotically the \(p\)-value for the test is \(\pp(\chi^2_p \geq \hat T_{n,p})\). As we said before, in practice we compute all quantities involved in the discretized grid \(\mathcal S\):
 \[
-\hat \lambda_j \approx \hat l_j,\quad \hat\phi_j \approx \hat{\mathbf v}_j=(\hat v_{j1},\dots, \hat v_{jG})', \quad \hat T_{n,p} \approx n\sum_{j=1}^p \frac{\left(\sum_{g=1}^G \bar{X}_n(s_g)\hat v_{jg}\right)^2}{\hat l_j}, 
+\hat \lambda_j \approx \hat \ell_j,\quad \hat\phi_j \approx \hat{\mathbf v}_j=(\hat v_{j1},\dots, \hat v_{jG})', \quad \hat T_{n,p} \approx n\sum_{j=1}^p \frac{\left(\sum_{g=1}^G \bar{X}_n(s_g)\hat v_{jg}\right)^2}{\hat \ell_j}, 
 \]
-where \(\{\hat l_j, \hat{\mathbf v}_j\}\) are the eigenvalues and (normalized) eigenvectors of the \(G\times G\) empirical covariance matrix \(\hat{\mathbf C}_n\). We could also use the regularized version \(\hatbfKnOAS\) to compute the eigendecomposition, and even though we did not explore the theoretical guarantees in this case, it is likely that the eigenvalues and eigenvectors of the \acs{OAS} estimator constitute sufficiently good approximations for our purposes.
+where \(\{\hat \ell_j, \hat{\mathbf v}_j\}\) are the eigenvalues and (normalized) eigenvectors of the \(G\times G\) empirical covariance matrix \(\hat{\mathbf C}_n\). We could also use the regularized version \(\hatbfKnOAS\) to compute the eigendecomposition, and even though we did not explore the theoretical guarantees in this case, it is likely that the eigenvalues and eigenvectors of the \acs{OAS} estimator constitute sufficiently good approximations for our purposes.
 
 The only missing aspect is the question of how many components to retain. We follow the simple approach proposed by \citet{ramsay2005functional}, who suggest selecting \(p\) so that the resulting functional principal components cumulatively explain a fixed large percentage of the variance (e.g.\ 90\%).
 
 \subsubsection*{\(F\)-type test}
 
-The previous \(L^2\)-based tests do not take into account the variation of the covariance function. Under \(H_0\) and Gaussian data, \(\E\|\Delta_n\|^2_2 = \tr(K)\) and \(\E[\tr(\hat{C}_n)] = \tr(K)\), so we can consider the statistic
+The previous \(L^2\)-based tests do not explicitly take into account the variation of the covariance function. Under \(H_0\) and Gaussian data, \(\E\|\Delta_n\|^2_2 = \tr(K)\) and \(\E[\tr(\hat{C}_n)] = \tr(K)\), so we can consider the statistic
 \[
 F_n = \frac{\|\Delta_n\|^2_2}{\tr(\hat C_n)} \approx \frac{n\sum_{g=1}^G \bar{X}_n^2(s_g)}{\tr(\hat{\mathbf C}_n)},
 \]
@@ -72,8 +72,8 @@ Both the \(L^2\)-based tests and the \(F\)-type test rely on asymptotic approxim
 \begin{enumerate}
   \item Draw a bootstrap sample \(X_1^*,\dots, X_n^*\) from \(X_1,\dots, X_n\) (with replacement).
   \item Compute the quantities \(\bar{X}_n^*\) and \(\hat{\mathbf C}_n^*\) from the bootstrap sample.
-  \item Construct the bootstrap statistics \(T_n^* = \|\sqrt{n}(\bar{X}_n^*(s) - \bar{X}(s))\|^2_2\) and \(F_n^* = T_n^*/\tr(\hat{\mathbf C}_n^*)\).
-  \item Repeat the process many times to obtain \(R\) bootstrap statistics, and compute the bootstrap \(p\)-value as the proportion of bootstrap statistics that exceed the original statistic.
+  \item Construct the bootstrap statistics \(T_n^* = \|\sqrt{n}(\bar{X}_n^*(s) - \bar{X}_n(s))\|^2_2\) and \(F_n^* = T_n^*/\tr(\hat{\mathbf C}_n^*)\).
+  \item Repeat the process many times to obtain \(R\) bootstrap statistics, and compute the bootstrap \(p\)-value as the proportion of bootstrap statistics that exceed or equal the original statistic.
 \end{enumerate}
 In particular, the bootstrap \(p\)-values are
 \[
@@ -99,15 +99,15 @@ where \(Q_n = \bar{\mathbf X}_n' \mathbf K^{-1}\bar{\mathbf X}_n\), \(\bar{\math
 
 In practice, we compute the Bayes factor using the plug-in estimators \(\hat{\mathbf C}_n\) or \(\hatbfKnOAS\) of the covariance matrix. However, applying~\eqref{eq:log-bf10} directly on the full \(G\)-dimensional discretized data presents two noticeable difficulties:
 \begin{enumerate}
-  \item When \(n<G\) (the typical \acs{FDA} setting), the empirical covariance matrix \(\hat{\mathbf C}_n\) is rank-deficient, so \(\hat{\mathbf C}_n^{-1}\) and the corresponding plug-in quadratic form \(\hat Q_n\) do not exist. Even with regularization (e.g.\ by \acs{OAS} or adding a small noise to the diagonal), the resulting \(\hat Q_n\) can be numerically unstable and a poor estimate.
+  \item When \(n\leq G\) (the typical \acs{FDA} setting), the empirical covariance matrix \(\hat{\mathbf C}_n\) is rank-deficient, so \(\hat{\mathbf C}_n^{-1}\) and the corresponding plug-in quadratic form \(\hat Q_n\) do not exist. Even with regularization (e.g.\ by \acs{OAS} or adding a small noise to the diagonal), the resulting \(\hat Q_n\) can be numerically unstable and a poor estimate.
   \item The Bayes factor contains a penalty term that grows linearly with \(G\). This penalty can become large and drown out the signal in \(Q_n\), driving \(\bff_{10}\) towards \(H_0\) regardless of the data. This phenomenon is known as Lindley's paradox \citep{lindley1957statistical}.
 \end{enumerate}
 
 From a functional perspective, both problems are organically resolved by projecting onto the top \(p\ll G\) functional principal components, retaining the signal-carrying directions and discarding the noisy ones. As before, consider the eigendecomposition
 \[
-\mathbf K = \mathbf V \Sigma \mathbf V', \qquad \mathbf V = [\mathbf v_1 \mid \cdots \mid \mathbf v_p], \qquad \Sigma = \diag(l_1,\dots, l_p),
+\mathbf K \approx \mathbf V \Sigma \mathbf V', \qquad \mathbf V = [\mathbf v_1 \mid \cdots \mid \mathbf v_p], \qquad \Sigma = \diag(\ell_1,\dots, \ell_p),
 \]
-where \(l_1 \geq \cdots \geq l_p > 0\) are the leading eigenvalues of \(\mathbf K\) and \(\mathbf v_1,\dots, \mathbf v_p\) are the corresponding eigenvectors. We can transform the data onto the \(p\)-dimensional score space, defining the \acs{FPCA} scores as
+where \(\ell_1 \geq \cdots \geq \ell_p > 0\) are the leading eigenvalues of \(\mathbf K\) and \(\mathbf v_1,\dots, \mathbf v_p\) are the corresponding eigenvectors. We can transform the data onto the \(p\)-dimensional score space, defining the \acs{FPCA} scores as
 \[
 \xi_i = \mathbf V' \mathbf X_i, \quad i=1,\dots,n.
 \]
@@ -125,9 +125,9 @@ We can derive the Bayes factor for this reduced model in the same way as we did 
 \end{equation}
 where 
 \[
-Q_{n,p} = \sum_{j=1}^p \frac{(\bar {\mathbf X}_n' \mathbf v_j)^2}{l_j}.
+Q_{n,p} = \sum_{j=1}^p \frac{(\bar {\mathbf X}_n' \mathbf v_j)^2}{\ell_j}.
 \]
-Observe that \(Q_{n,p}\) is essentially a discretized and rescaled version of the statistic \(T_{n,p}\) in the \(L^2\)-based \acs{FPCA} test, defined in~\eqref{eq:statistic-l2-fpca}. Naturally, in the actual implementation we approximate the eigenvalues and eigenvectors via the eigendecomposition of the empirical covariance matrix \(\hat {\mathbf C}_n\) or its regularized version, obtaining empirical estimates \(\{\hat l_j, \hat{\mathbf v}_j\}\) that we can substitute into the formulas above.
+Observe that \(Q_{n,p}\) is essentially a discretized and rescaled version of the statistic \(T_{n,p}\) in the \(L^2\)-based \acs{FPCA} test, defined in~\eqref{eq:statistic-l2-fpca}. Naturally, in the actual implementation we approximate the eigenvalues and eigenvectors via the eigendecomposition of the empirical covariance matrix \(\hat {\mathbf C}_n\) or its regularized version, obtaining empirical estimates \(\{\hat \ell_j, \hat{\mathbf v}_j\}\) that we can substitute into the formulas above.
 
 We still need to choose a suitable value for the hyperparameter \(g\). It controls the prior spread under \(H_1\): a small \(g\) concentrates the prior near the null, while a large \(g\) makes it diffuse. A fixed choice (e.g.\ \(g=1\)) is common, but data-driven selection typically performs better. As mentioned by~\citet{liang2008mixtures}, we can compute an empirical Bayes estimate of \(g\) by maximizing the marginal likelihood under \(H_1\). In particular, consider
 \[
@@ -135,7 +135,7 @@ g^*_n = \operatorname*{argmax}_g\, \bff_{10}^{\text{FPCA}}(g) = \frac{Q_{n,p}}{p
 \]
 which is obtained by differentiating~\eqref{eq:log-bf10-fpca} with respect to \(g\) and setting the derivative to zero. Then, the estimated value for \(g\) is \(\hat g_n = \max\{\delta, g^*_n\}\), where \(\delta>0\) is a small constant to avoid degeneracy at the boundary \(\{g=0\}\) (in the experiments we used \(\delta=10^{-3}\)).
 
-Note that this \acs{FPCA}-based Bayesian test is simpler than the full \acs{RJMCMC} procedure described in Section~\ref{sec:rkhs-test}, and provides an exact Bayes factor without the need to approximate the posterior. However, it is not as flexible as the \acs{RKHS}-based approach, and it seems to perform a bit worse in practice.
+Note that this \acs{FPCA}-based Bayesian test is simpler than the full \acs{RJMCMC} procedure described in Section~\ref{sec:rkhs-test}, and provides a closed-form expression of the empirical Bayes factor without the need to approximate the posterior. However, it is not as flexible as the \acs{RKHS}-based approach, and it seems to perform a bit worse in practice.
 
 %*****************************************
 %*****************************************

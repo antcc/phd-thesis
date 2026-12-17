@@ -24,6 +24,6 @@ The numerical experiments were performed using the code developed in the reposit
 
 ## Publications and preprints
 
-Berrendero, J.R., Coín, A., and Cuevas, A. (2025). "A Bayesian approach to functional regression: theory and computation". In: *Bayesian Analysis* (Advance Publication) ([preprint](https://arxiv.org/abs/2312.14086)|[doi](https://doi.org/10.1214/25-BA1549)).
+Berrendero, J.R., Coín, A., and Cuevas, A. (2026). "A Bayesian approach to functional regression: theory and computation". In: *Bayesian Analysis* 21(4), pp. 2001--2031 ([preprint](https://arxiv.org/abs/2312.14086)|[doi](https://doi.org/10.1214/25-BA1549)).
 
 Berrendero, J.R., Coín, A., and Cuevas, A. (2026). "A Bayesian one-sample test for the mean of functional data". In: *arXiv:2610.05512* ([preprint](https://arxiv.org/abs/2610.05512)).
