@@ -16,7 +16,7 @@ The first naive idea is to construct a pointwise \(t\)-test over all points on t
 z_n(s) = \frac{\Delta_n(s)}{\sqrt{\hat C_n(s,s)}} \sim t_{n-1},\quad s\in[0,1].
 \]
 
-We use the Bonferroni correction on the \(p\)-values~\citep{shaffer1995multiple} to produce a global test that accounts for the multiple comparisons problem and controls the probability of the so-called \textit{family-wise error rate}, at the expense of decreased power. In particular, we reject \(H_0\) whenever the \(p\)-value of at least one of the local tests is less than \(\alpha/G\). While there are more sophisticated approaches to correct \(p\)-values \citep[e.g.][]{cox2008pointwise}, we keep the simple Bonferroni method as a baseline.
+We use the Bonferroni correction on the \(p\)-values~\citep{shaffer1995multiple} to produce a global test that accounts for the multiple comparisons problem and controls the so-called \textit{family-wise error rate}, at the expense of decreased power. In particular, we reject \(H_0\) whenever the \(p\)-value of at least one of the local tests is less than \(\alpha/G\). While there are more sophisticated approaches to correct \(p\)-values \citep[e.g.][]{cox2008pointwise}, we keep the simple Bonferroni method as a baseline.
 
 \subsubsection*{\(L^2\)-norm based tests}
 
@@ -77,7 +77,7 @@ Both the \(L^2\)-based tests and the \(F\)-type test rely on asymptotic approxim
 \end{enumerate}
 In particular, the bootstrap \(p\)-values are
 \[
-p^*(T_n) = \frac{1 + \#\{T_n^* \geq T_n\}}{R+1},\qquad p^*(F_n) = \frac{1 + \#\{F_n^* \geq F_n\}}{R+1},
+p^*(T_n) = \frac{1 + \#\{T_n^* \geq T_n\}}{R+1}\quad \text{and}\quad p^*(F_n) = \frac{1 + \#\{F_n^* \geq F_n\}}{R+1},
 \]
 where the original statistic is added as a positive instance to avoid the case of \(p^*=0\) \citep[see][p.~141]{davison1997bootstrap}. Note that the same procedure can be applied to the \(L^2\) test with \acs{FPCA}, recomputing the eigendecomposition of the bootstrap empirical covariance matrix \(\hat{\mathbf C}_n^*\) each time. In our implementation, we activate this bootstrap procedure with \(R=5000\) whenever \(n\leq 50\).
 
