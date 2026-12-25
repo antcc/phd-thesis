@@ -444,7 +444,7 @@ This convergence holds under any \(\gp(\mu, K)\) distribution with continuous sa
 
 \subsection{On optimality of the contraction rates}\label{sec:optimality}
 
-An aspect of the theoretical exposition that might stand out is the asymmetry of the contraction rates: polynomial under \(H_0\) and exponential under \(H_1\). Intuitively, this disparity can be traced to the spike-and-slab prior~\eqref{eq:prior-b} placed on the coefficient vector \(b\). Because the slab prior assigns nonnegligible mass arbitrarily close to the null region \(\{b=0\}\), under \(H_0\) the model struggles to rule out small nonzero mean functions, thereby slowing posterior concentration to the null. In contrast, under \(H_1\) the spike prior---a point mass at zero---is well separated from the truth, so the evidence accumulates much faster in favor of the alternative. This heuristic argument is made precise for example by \citet{johnson2010use}, who refer to such priors as ``local alternative priors''. Under some regularity conditions, they show that in this case the best achievable rate under a point-null is polynomial, whereas under the alternative the rate is typically exponential.
+An aspect of the theoretical exposition that might stand out is the asymmetry of the contraction rates: polynomial under \(H_0\) and exponential under \(H_1\). Intuitively, this disparity can be traced to the spike-and-slab prior~\eqref{eq:prior-b} placed on the coefficient vector \(b\). Because the slab prior has a continuous and strictly positive density at \(b=0\), under \(H_0\) the model struggles to rule out small nonzero mean functions, thereby slowing posterior concentration to the null. In contrast, under \(H_1\) the spike prior---a point mass at zero---is well separated from the truth, so the evidence accumulates much faster in favor of the alternative. This heuristic argument is made precise for example by \citet{johnson2010use}, who refer to such priors as ``local alternative priors''. Under some regularity conditions, they show that in this case the best achievable rate under a point-null is polynomial, whereas under the alternative the rate is typically exponential.
 
 A natural follow-up question is whether the exponential rate under \(H_1\) can be improved, and the answer is negative. Given a sequence of frequentist tests in the Neyman--Pearson sense (with bounded type I error probability) for a point-null against a simple alternative, the Chernoff--Stein lemma \citep[Theorem 11.8.3]{cover2006elements} states that the optimal decay rate of the type II error probability is exponential, with exponent constant equal to the Kullback--Leibler divergence between the underlying probability distributions. We show in the result below that this information-theoretic bound also applies to our Bayesian test, by thresholding the posterior to produce a frequentist test under the lemma's purview. Moreover, the Kullback--Leibler divergence in question is precisely \(\dkl(\pp_{\mu_*} \,\|\,\pp_0)=\frac{1}{2}\|\mu_*\|_K^2\), so the rate established in Theorem~\ref{th:consistency-rates-h1} is arbitrarily close to the theoretical optimum.
 
@@ -868,7 +868,7 @@ and assume that
 \[
 \hat m_1(X_{1:n}) = \sum_{p\geq 1}\Pi(p)\int_{\mathcal T_p}\hat \mslab(X_{1:n}\mid p,\tau)\Pi(\tau\mid p)\,d\tau
 \]
-is finite almost surely for every \(n\).
+is finite almost surely for every \(n\geq 1\).
 
 \begin{proof}[Proof of Theorem~\ref{th:consistency-rates-h0-plugin}]\label{proof:consistency-rates-h0-plugin}
   We will follow the proof of Theorem~\ref{th:consistency-rates-h0} and adapt it only where necessary. First, observe that by~\ref{ass:compact-support-tau} and~\ref{ass:prior-p-finite} the sum \(\hat m_1(X_{1:n})\) reduces to
@@ -1013,7 +1013,7 @@ We conclude with a proof of the information-theoretic optimality of the contract
   \begin{equation}\label{eq:type-ii-error-bound}
   \pp_0(R_n) \leq \frac{2M(1-\pi_0)}{\pi_0} e^{-n\zeta} \bigintsss_{R_n} m_1(x_{1:n})\, d\pp_0(x_{1:n}) \leq C e^{-n\zeta},
   \end{equation}
-  where \(C>0\) is a constant. Now we construct a frequentist test \(\phi_n\) for the reverse hypotheses \(\tilde{H}_0: \mu\equiv \mu_*\) against \(\tilde{H}_1: \mu\equiv 0\), given by \(\phi_n(X_{1:n}) = \mathds{1}\{X_{1:n} \in R_n^c\}\). In this case, according to~\eqref{eq:rn-derivative} the Kullback--Leibler divergence from \(\pp_{\mu_*}\) to \(\pp_0\) is
+  where \(C>0\) is a constant. Now we construct a frequentist test \(\phi_n\) for the reverse hypotheses \(\tilde{H}_0: \mu\equiv \mu_*\) against \(\tilde{H}_1: \mu\equiv 0\), given by \(\phi_n(X_{1:n}) = \mathds{1}\{X_{1:n} \in R_n^c\}\). In this case, according to~\eqref{eq:rn-derivative}, the Kullback--Leibler divergence from \(\pp_{\mu_*}\) to \(\pp_0\) for a single observation is
   \[
   \dkl(\pp_{\mu_*} \,\|\, \pp_0) = \E_{\pp_{\mu_*}}\left[\dotprod{X}{\mu_*}_K\right] - \frac{1}{2}\|\mu_*\|^2_K = \frac{1}{2}\|\mu_*\|_K^2,
   \]
