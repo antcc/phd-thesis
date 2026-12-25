@@ -7,20 +7,20 @@ We provide a brief description of the comparison methods used in the experiments
 
 \section{Frequentist methods}
 
-The frequentist comparison methods were described in Chapter~4 of the monograph by \citet{zhang2013analysis}. They revolve around the pivotal test function \(\Delta_n(s) = \sqrt{n}\bar X_n(s)\), which is small when the null hypothesis is true. In what follows, we fix a significance level \(\alpha\in (0,1)\) and the discretized grid \(\mathcal S=\{s_1,\dots,s_G\}\).
+The frequentist comparison methods were described in Chapter~4 of the monograph by \citet{zhang2013analysis}. They revolve around the test function \(\Delta_n(s) = \sqrt{n}\bar X_n(s)\), which is small when the null hypothesis is true. In what follows, we fix a significance level \(\alpha\in (0,1)\) and the discretized grid \(\mathcal S=\{s_1,\dots,s_G\}\).
 
 \subsubsection*{Pointwise \(t\)-test}
 
 The first naive idea is to construct a pointwise \(t\)-test over all points on the grid, and then reject \(H_0\) if any pointwise test rejects the local null hypothesis \(H_{0s}: \mu(s)=0\). The test statistics are
 \[
-z_n(s) = \frac{\Delta_n(s)}{\sqrt{\hat C_n(s,s)}} \sim t_{n-1},\quad s\in[0,1].
+z_n(s) = \frac{\Delta_n(s)}{\sqrt{\hat C_n(s,s)}} \sim t_{n-1} \text{ (under \(H_{0s}\))},\quad s\in[0,1].
 \]
 
 We use the Bonferroni correction on the \(p\)-values~\citep{shaffer1995multiple} to produce a global test that accounts for the multiple comparisons problem and controls the so-called \textit{family-wise error rate}, at the expense of decreased power. In particular, we reject \(H_0\) whenever the \(p\)-value of at least one of the local tests is less than \(\alpha/G\). While there are more sophisticated approaches to correct \(p\)-values \citep[e.g.][]{cox2008pointwise}, we keep the simple Bonferroni method as a baseline.
 
 \subsubsection*{\(L^2\)-norm based tests}
 
-We perform a global test based on the squared \(L^2\)-norm of the pivotal test function \(\Delta_n\). The proposed test statistic is
+We perform a global test based on the squared \(L^2\)-norm of the test function \(\Delta_n\). The proposed test statistic is
 \begin{equation}\label{eq:test-statistic-l2}
 T_n = \|\Delta_n\|^2_2 = n\int_0^1 \bar{X}_n^2(s)\, ds.
 \end{equation}
@@ -95,7 +95,7 @@ where \(g>0\) is a scalar hyperparameter. This prior, introduced by \citet{zelln
 \begin{equation}\label{eq:log-bf10}
 \log \bff_{10} = -\frac{G}{2}\log(1+ng) + \frac{n^2 g}{2(1+ng)}Q_n,
 \end{equation}
-where \(Q_n = \bar{\mathbf X}_n' \mathbf K^{-1}\bar{\mathbf X}_n\), \(\bar{\mathbf X}_n = \frac{1}{n}\sum_{i=1}^n \mathbf X_i\) is the discretized sample mean, and we have supposed for simplicity that \(\pi_0=1-\pi_0=1/2\).
+where \(Q_n = \bar{\mathbf X}_n' \mathbf K^{-1}\bar{\mathbf X}_n\) and \(\bar{\mathbf X}_n = \frac{1}{n}\sum_{i=1}^n \mathbf X_i\) is the discretized sample mean.
 
 In practice, we compute the Bayes factor using the plug-in estimators \(\hat{\mathbf C}_n\) or \(\hatbfKnOAS\) of the covariance matrix. However, applying~\eqref{eq:log-bf10} directly on the full \(G\)-dimensional discretized data presents two noticeable difficulties:
 \begin{enumerate}
@@ -109,17 +109,17 @@ From a functional perspective, both problems are organically resolved by project
 \]
 where \(\ell_1 \geq \cdots \geq \ell_p > 0\) are the leading eigenvalues of \(\mathbf K\) and \(\mathbf v_1,\dots, \mathbf v_p\) are the corresponding eigenvectors. We can transform the data onto the \(p\)-dimensional score space, defining the \acs{FPCA} scores as
 \[
-\xi_i = \mathbf V' \mathbf X_i, \quad i=1,\dots,n.
+\symbfit{\xi}_i = \mathbf V' \mathbf X_i, \quad i=1,\dots,n.
 \]
 In score space, the null hypothesis can be expressed as \(H_0: \tilde{\mu}=0\), where \(\tilde{\mu}=(\tilde \mu_1,\dots, \tilde \mu_p)'\) and \(\tilde \mu_j = \symbfit \mu' \mathbf v_j\) is the projection of the true mean vector onto the \(j\)-th eigenvector. In this way, the model becomes
 \[
-\xi_i\mid \tilde{\mu}, \Sigma \sim \mathcal N_p(\tilde{\mu}, \Sigma), \quad i=1,\dots,n,
+\symbfit{\xi}_i\mid \tilde{\mu}, \Sigma \sim \mathcal N_p(\tilde{\mu}, \Sigma), \quad i=1,\dots,n,
 \]
 and the corresponding \(g\)-prior under \(H_1\) is
 \[
 \tilde{\mu}\mid g, \Sigma \sim \mathcal N_p(0, g\Sigma).
 \]
-We can derive the Bayes factor for this reduced model in the same way as we did above for the fully discretized model (in fact now it is easier because the prior factorizes in independent components), obtaining
+We can derive the Bayes factor for this reduced model in the same way as we did above for the fully discretized model (in fact now it is easier because the prior factorizes into independent components), obtaining
 \begin{equation}\label{eq:log-bf10-fpca}
 \log \bff_{10}^{\text{FPCA}} = -\frac{p}{2}\log(1+ng) + \frac{n^2 g}{2(1+ng)} Q_{n,p},
 \end{equation}
